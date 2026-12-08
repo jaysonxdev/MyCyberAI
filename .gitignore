@@ -1,0 +1,97 @@
+# ---- Python / tooling ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-*/
+venv/
+venv-*/
+env/
+node_modules/
+.dart_tool/
+/mobile_companion/build/
+*.egg-info/
+
+# ---- Secrets (keep .env.example only) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*known_hosts*
+
+# ---- Model weights / training (never publish) ----
+training/
+checkpoints/
+checkpoint-*/
+out/
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.gguf
+*.onnx
+*.tflite
+*.h5
+*.npz
+
+# ---- Data, samples, quarantine (may contain malware samples) ----
+data/
+quarantine_workspace/
+artifacts/
+runtime/
+scratch/
+release/
+desktop-wheels*/
+
+# ---- Evidence, logs, sessions, approvals ----
+docs/final-integration/
+docs/*/
+!docs/project-notes/
+*EVIDENCE*
+sessions/
+session_*/
+*approval*.json
+replay*.sqlite3
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*-results.txt
+test-results.txt
+
+# ---- Private exams / held-out sets ----
+*heldout*/
+*held_out*/
+private-heldout/
+exams/
+golds/
+*gold*.jsonl
+
+# ---- Kali / attack-lab / MITM lab artifacts ----
+kali_agent/
+kali_browser/
+kali_desktop/
+deployment/
+*.pcap
+*.pcapng
+
+# ---- Binaries / archives ----
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.whl
+*.exe
+*.dll
+*.pyd
+*.so
+*.apk
+*.iso
+*.vmdk
+*.ova

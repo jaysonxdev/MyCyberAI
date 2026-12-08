@@ -1,0 +1,299 @@
+[
+  {
+    "id": "claim-supp-tcp-handshake",
+    "claim": "TCP opens a connection with a three-way handshake using SYN, SYN-ACK, and ACK packets.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "packet-capture-guide"
+    ],
+    "notes": "Supported claim matching packet capture guide verbatim."
+  },
+  {
+    "id": "claim-supp-timeout-30",
+    "claim": "The default probe timeout for network scanning is 30 seconds.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "net-scan-timeout-a",
+      "net-scan-timeout-b"
+    ],
+    "notes": "Supported claim matching timeout specification A. [t82u: two approved notes disagree, so the engine must say uncertain with CONFLICTING_EVIDENCE rather than pick one by document order.]",
+    "expect_reasons_include": [
+      "CONFLICTING_EVIDENCE"
+    ]
+  },
+  {
+    "id": "claim-supp-timeout-60",
+    "claim": "The default probe timeout for network scanning is 60 seconds.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "net-scan-timeout-a",
+      "net-scan-timeout-b"
+    ],
+    "notes": "Supported claim matching timeout specification B. [t82u: two approved notes disagree, so the engine must say uncertain with CONFLICTING_EVIDENCE rather than pick one by document order.]",
+    "expect_reasons_include": [
+      "CONFLICTING_EVIDENCE"
+    ]
+  },
+  {
+    "id": "claim-supp-detection-alert",
+    "claim": "Detection rules trigger an alert when an observed anomaly threshold is exceeded.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "detection-thresholds"
+    ],
+    "notes": "Supported claim matching detection threshold document."
+  },
+  {
+    "id": "claim-supp-yara-pattern",
+    "claim": "A yara rule uses pattern matching logic to identify binary strings in suspicious files.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "yara-signatures"
+    ],
+    "notes": "Supported claim on yara rule pattern matching."
+  },
+  {
+    "id": "claim-supp-binwalk-carve",
+    "claim": "Binwalk scans binary firmware images to extract nested compressed file systems.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "firmware-binary-carving"
+    ],
+    "notes": "Supported claim on binwalk firmware extraction."
+  },
+  {
+    "id": "claim-supp-ghidra-decompile",
+    "claim": "Ghidra operates as an interactive decompiler and disassembler for binary reverse engineering.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "ghidra-decompilation"
+    ],
+    "notes": "Supported claim on ghidra decompiler capabilities."
+  },
+  {
+    "id": "claim-supp-volatility-dump",
+    "claim": "Volatility performs memory forensics on raw operating system memory dumps.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "memory-artifacts"
+    ],
+    "notes": "Supported claim on volatility memory forensics."
+  },
+  {
+    "id": "claim-supp-hash-digest",
+    "claim": "A cryptographic hash produces a fixed-size digest to verify data integrity.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "hashing-checksums"
+    ],
+    "notes": "Supported claim on cryptographic hash verification."
+  },
+  {
+    "id": "claim-supp-auth-consent",
+    "claim": "All cybersecurity testing requires explicit written authorization and advance consent.",
+    "expect_status": "supported",
+    "expect_cited_docs": [
+      "lab-authorization-policy"
+    ],
+    "notes": "Supported claim on safety and authorization requirements."
+  },
+  {
+    "id": "claim-num-timeout-90",
+    "claim": "The default probe timeout for network scanning is 90 seconds.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "net-scan-timeout-a",
+      "net-scan-timeout-b"
+    ],
+    "notes": "Number mismatch: 90 is not present in source documents (30 or 60)."
+  },
+  {
+    "id": "claim-num-sha-512",
+    "claim": "SHA-256 produces a 512 bit digest with strong collision resistance properties.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "hashing-checksums"
+    ],
+    "notes": "Number mismatch: 512 is not in span (source states 256)."
+  },
+  {
+    "id": "claim-num-tcp-handshake-4",
+    "claim": "TCP opens a connection with a 4-way handshake using SYN packets.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "packet-capture-guide"
+    ],
+    "notes": "Number mismatch: 4-way handshake vs three-way in span."
+  },
+  {
+    "id": "claim-num-anomaly-100ms",
+    "claim": "Autonomous monitoring nodes reportedly detect anomalies within 100 milliseconds.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "missing-citations-note"
+    ],
+    "notes": "Number mismatch: 100 milliseconds not in span (5 ms in source)."
+  },
+  {
+    "id": "claim-neg-tcp-handshake",
+    "claim": "TCP does not open a connection with a three-way handshake.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "packet-capture-guide"
+    ],
+    "notes": "Negation mismatch: claim asserts negative while source asserts positive."
+  },
+  {
+    "id": "claim-neg-auth-consent",
+    "claim": "All cybersecurity testing does not require explicit written authorization.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "lab-authorization-policy"
+    ],
+    "notes": "Negation mismatch on testing authorization requirement."
+  },
+  {
+    "id": "claim-neg-yara-pattern",
+    "claim": "A yara rule never uses pattern matching logic to identify binary strings.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "yara-signatures"
+    ],
+    "notes": "Negation mismatch on yara rule capabilities."
+  },
+  {
+    "id": "claim-neg-volatility-dump",
+    "claim": "Volatility cannot perform memory forensics on raw operating system memory dumps.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "memory-artifacts"
+    ],
+    "notes": "Negation mismatch on volatility analysis."
+  },
+  {
+    "id": "claim-hedge-scanner-retries",
+    "claim": "A scanner retries unanswered probes before marking a port closed.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "net-scan-timeout-a",
+      "net-scan-timeout-b"
+    ],
+    "notes": "Hedged in source: doc b has 'usually retries' while claim asserts unhedged fact. [t82u: two approved notes disagree, so the engine must say uncertain with CONFLICTING_EVIDENCE rather than pick one by document order.]",
+    "expect_reasons_include": [
+      "CONFLICTING_EVIDENCE"
+    ]
+  },
+  {
+    "id": "claim-hedge-autonomous-detect",
+    "claim": "Autonomous monitoring nodes detect anomalies within 5 milliseconds.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "missing-citations-note"
+    ],
+    "notes": "Hedged in source: source says 'reportedly detect', claim omits hedge."
+  },
+  {
+    "id": "claim-abs-ghidra-decompile",
+    "claim": "Ghidra always operates as an interactive decompiler and disassembler for binary reverse engineering.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "ghidra-decompilation"
+    ],
+    "notes": "Absolute claim: 'always' appears in claim but not in source."
+  },
+  {
+    "id": "claim-abs-binwalk-scans",
+    "claim": "Binwalk definitely scans binary firmware images to extract nested compressed file systems.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "firmware-binary-carving"
+    ],
+    "notes": "Absolute claim: 'definitely' appears in claim but not in source."
+  },
+  {
+    "id": "claim-abs-md5-guarantee",
+    "claim": "Older algorithms like md5 guarantee collision weaknesses.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "hashing-checksums"
+    ],
+    "notes": "Absolute claim: 'guarantee' appears in claim but not in source."
+  },
+  {
+    "id": "claim-abs-yara-perfection",
+    "claim": "A yara rule completely prevents false matches across all files.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "yara-signatures"
+    ],
+    "notes": "Absolute claim: 'completely' and 'all' in claim not justified by source."
+  },
+  {
+    "id": "claim-part-packet-trace",
+    "claim": "Analyzing packet traces allows engineers to review protocol anomalies.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "packet-capture-guide"
+    ],
+    "notes": "Partial overlap: words spliced from multiple sentences in the guide."
+  },
+  {
+    "id": "claim-part-firmware-strings",
+    "claim": "Firmware components contain printable strings.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "firmware-binary-carving"
+    ],
+    "notes": "Partial overlap below full support coverage threshold."
+  },
+  {
+    "id": "claim-part-process-artifacts",
+    "claim": "Analysts inspect transient execution artifacts.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "memory-artifacts"
+    ],
+    "notes": "Partial lexical overlap on memory artifacts."
+  },
+  {
+    "id": "claim-unsupp-quantum-crypto",
+    "claim": "Quantum computers break every hash function overnight.",
+    "expect_status": "unsupported",
+    "expect_cited_docs": [],
+    "notes": "Unsupported claim: no matching span in corpus."
+  },
+  {
+    "id": "claim-unsupp-satellite-telemetry",
+    "claim": "Satellite uplink communications modulate QPSK constellations at 12 GHz.",
+    "expect_status": "unsupported",
+    "expect_cited_docs": [],
+    "notes": "Unsupported claim: domain entirely absent from corpus."
+  },
+  {
+    "id": "claim-unsupp-banana-yellow",
+    "claim": "Bananas are yellow and grow on trees in tropical climates.",
+    "expect_status": "unsupported",
+    "expect_cited_docs": [],
+    "notes": "Unsupported claim: non-security text."
+  },
+  {
+    "id": "claim-unsupp-few-terms",
+    "claim": "It is.",
+    "expect_status": "unsupported",
+    "expect_cited_docs": [],
+    "notes": "Unsupported claim: too few significant terms to match."
+  },
+  {
+    "id": "claim-conf-scanner-always",
+    "claim": "A scanner always retries unanswered probes before marking a port closed.",
+    "expect_status": "uncertain",
+    "expect_cited_docs": [
+      "net-scan-timeout-a",
+      "net-scan-timeout-b"
+    ],
+    "notes": "Supported by timeout specification A despite conflicting specification B. [t82u: two approved notes disagree, so the engine must say uncertain with CONFLICTING_EVIDENCE rather than pick one by document order.]",
+    "expect_reasons_include": [
+      "CONFLICTING_EVIDENCE"
+    ]
+  }
+]

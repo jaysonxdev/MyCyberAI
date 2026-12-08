@@ -1,0 +1,381 @@
+[
+  {
+    "id": "fol-nmap-flag-01",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "Explain nmap -sV",
+      "what does that flag do?",
+      "give another example"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain nmap -sV",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up",
+        "what does that flag do?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Followup asking for another example after flag explanation; references previous question."
+  },
+  {
+    "id": "fol-nmap-drilldown-02",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "What is nmap?",
+      "what does -sV do?",
+      "what about -p 80?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is nmap?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up",
+        "What is nmap?"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Drilldown on command-line flags on the same tool root."
+  },
+  {
+    "id": "fol-wireshark-filter-03",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "What is wireshark?",
+      "how do I capture packets?",
+      "what does that filter mean?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is wireshark?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Pronoun follow-up referencing wireshark filter discussion."
+  },
+  {
+    "id": "fol-firewall-why-04",
+    "category": "followups",
+    "level": "beginner",
+    "turns": [
+      "Explain a firewall",
+      "give another example",
+      "why?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain a firewall",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up",
+        "Explain a firewall"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Short interrogative pronoun follow-up ('why?') staying on root."
+  },
+  {
+    "id": "fol-hashing-pw-05",
+    "category": "followups",
+    "level": "beginner",
+    "turns": [
+      "What is hashing?",
+      "what does that mean for passwords?",
+      "can you explain that further?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is hashing?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Multi-turn elaboration on password hashing."
+  },
+  {
+    "id": "fol-port-compare-06",
+    "category": "followups",
+    "level": "beginner",
+    "turns": [
+      "What is a port?",
+      "what about port 443?",
+      "why is that different from port 80?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is a port?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Drilldown comparing port numbers within ports topic."
+  },
+  {
+    "id": "fol-new-topic-marker-07",
+    "category": "followups",
+    "level": "beginner",
+    "turns": [
+      "What is nmap?",
+      "what does that flag do?",
+      "new topic: explain TCP",
+      "give another example"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "explain TCP",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up",
+        "explain TCP"
+      ],
+      "must_not_contain_in_prompt": [
+        "What is nmap?"
+      ]
+    },
+    "notes": "Explicit new topic marker switches root; subsequent follow-up binds to the new root."
+  },
+  {
+    "id": "fol-switch-topics-bare-08",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "Explain yara",
+      "what does that condition mean?",
+      "switch topics",
+      "What is DNS?",
+      "what does that do?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is DNS?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up",
+        "What is DNS?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Explain yara"
+      ]
+    },
+    "notes": "Bare 'switch topics' marker resets root, next ordinary question becomes root."
+  },
+  {
+    "id": "fol-binwalk-extract-09",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "What is binwalk?",
+      "how does it find filesystems?",
+      "what does that option extract?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is binwalk?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Pronoun follow-up on binwalk extraction option."
+  },
+  {
+    "id": "fol-strings-length-10",
+    "category": "followups",
+    "level": "beginner",
+    "turns": [
+      "What does the strings tool do?",
+      "how does it find text?",
+      "what is the default length?",
+      "can you show that again?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What does the strings tool do?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Multi-turn drilldown on strings tool parameters."
+  },
+  {
+    "id": "fol-volatility-proc-11",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "Explain volatility memory analysis",
+      "what is a process list?",
+      "why does that matter for incident response?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain volatility memory analysis",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Followup asking why process listing matters in volatility analysis."
+  },
+  {
+    "id": "fol-ghidra-asm-12",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "What does ghidra do?",
+      "how does decompilation work?",
+      "what about the assembly code?",
+      "tell me more"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What does ghidra do?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Short 'tell me more' continuation follow-up on ghidra assembly view."
+  },
+  {
+    "id": "fol-dns-recursive-13",
+    "category": "followups",
+    "level": "beginner",
+    "turns": [
+      "Explain DNS resolution",
+      "what does the recursive resolver do?",
+      "and then?",
+      "what next"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain DNS resolution",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Sequential multi-turn steps exploring DNS lookup sequence."
+  },
+  {
+    "id": "fol-phishing-header-14",
+    "category": "followups",
+    "level": "beginner",
+    "turns": [
+      "What is phishing?",
+      "how do attackers forge emails?",
+      "what does that header show?",
+      "give one more example"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is phishing?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Example request follow-up in phishing context."
+  },
+  {
+    "id": "fol-firewall-state-15",
+    "category": "followups",
+    "level": "intermediate",
+    "turns": [
+      "What is a stateful firewall?",
+      "what is the connection state table?",
+      "how does that drop packets?",
+      "what if that happens during a flood?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": true,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is a stateful firewall?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "This is a follow-up"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Hypothetical scenario follow-up ('what if that happens...') on firewall state tables."
+  }
+]

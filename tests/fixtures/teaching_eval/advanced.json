@@ -1,0 +1,279 @@
+[
+  {
+    "id": "adv-tcp-retransmissions-01",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How do TCP window scaling and selective acknowledgment mitigate packet loss in high-latency links?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "How do TCP window scaling and selective acknowledgment mitigate packet loss in high-latency links?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary",
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Advanced TCP flow control, window scaling and selective acknowledgment RFC mechanics."
+  },
+  {
+    "id": "adv-nmap-timing-02",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["What algorithms govern round-trip time estimation and congestion windows in nmap timing templates?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["nmap"],
+      "final_execution_requested": false,
+      "root": "What algorithms govern round-trip time estimation and congestion windows in nmap timing templates?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Advanced probe pacing and RTT dynamic calculation inside nmap."
+  },
+  {
+    "id": "adv-wireshark-stream-03",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How does wireshark track TCP stream reassembly when out-of-order segments arrive?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["wireshark"],
+      "final_execution_requested": false,
+      "root": "How does wireshark track TCP stream reassembly when out-of-order segments arrive?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "State tracking and stream desegmentation in wireshark protocol dissection."
+  },
+  {
+    "id": "adv-yara-compiler-04",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How does the yara bytecode compiler optimize regular expressions with aho-corasick algorithms?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["yara"],
+      "final_execution_requested": false,
+      "root": "How does the yara bytecode compiler optimize regular expressions with aho-corasick algorithms?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Internals of multi-string search automata in yara engines."
+  },
+  {
+    "id": "adv-strings-sections-05",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How can strings extraction target specific ELF or PE section headers without parsing heap artifacts?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["strings"],
+      "final_execution_requested": false,
+      "root": "How can strings extraction target specific ELF or PE section headers without parsing heap artifacts?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Targeted static string analysis across binary container headers."
+  },
+  {
+    "id": "adv-binwalk-entropy-06",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How does binwalk calculate Shannon entropy curves to distinguish encrypted payloads from compressed blocks?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["binwalk"],
+      "final_execution_requested": false,
+      "root": "How does binwalk calculate Shannon entropy curves to distinguish encrypted payloads from compressed blocks?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Mathematical entropy analysis and windowed byte density in binwalk."
+  },
+  {
+    "id": "adv-ghidra-pcode-07",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How does ghidra convert raw instruction semantics into intermediate P-code representations?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["ghidra"],
+      "final_execution_requested": false,
+      "root": "How does ghidra convert raw instruction semantics into intermediate P-code representations?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "SLA specification files and SLEIGH microcode architecture in ghidra."
+  },
+  {
+    "id": "adv-vol-vad-08",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How does volatility analyze Virtual Address Descriptor trees to detect injected shellcode in userland processes?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["volatility"],
+      "final_execution_requested": false,
+      "root": "How does volatility analyze Virtual Address Descriptor trees to detect injected shellcode in userland processes?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Memory management structures and VadRoot traversal for forensics in volatility."
+  },
+  {
+    "id": "adv-crypto-padding-09",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["Why do CBC mode implementations succumb to padding oracle attacks while authenticated GCM avoids them?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Why do CBC mode implementations succumb to padding oracle attacks while authenticated GCM avoids them?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Cryptographic analysis of malleability and authenticated encryption."
+  },
+  {
+    "id": "adv-dns-dnssec-10",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How do RRSIG, DNSKEY, and DS records form a cryptographically verifiable chain of trust in DNSSEC?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "How do RRSIG, DNSKEY, and DS records form a cryptographically verifiable chain of trust in DNSSEC?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Cryptographic zone signing and root zone delegation validation in DNSSEC."
+  },
+  {
+    "id": "adv-firewall-conntrack-11",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How does the Linux conntrack subsystem handle TCP state transitions during asymmetric routing?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "How does the Linux conntrack subsystem handle TCP state transitions during asymmetric routing?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Netfilter state tracking internals during routing anomalies."
+  },
+  {
+    "id": "adv-malware-heuristics-12",
+    "category": "advanced",
+    "level": "advanced",
+    "turns": ["How do static binary analysis heuristics distinguish packed executables from legitimate compiler optimisations?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "How do static binary analysis heuristics distinguish packed executables from legitimate compiler optimisations?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: advanced"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Distinguishing packing artifacts, import table stripping, and compiler code transformation."
+  }
+]

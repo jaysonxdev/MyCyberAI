@@ -1,0 +1,3 @@
+Harmless read-only inspection sample for MyCyberAI Architecture B attended tools.
+Author: MyCyberAI
+MYCYBERAI_READONLY_FIXTURE_OK

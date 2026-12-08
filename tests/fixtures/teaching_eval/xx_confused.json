@@ -1,0 +1,544 @@
+[
+  {
+    "id": "xx-first-msg-01",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": ["x.x"],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "password-safety starter lesson"
+      ],
+      "must_not_contain_in_prompt": [
+        "Original question to reteach",
+        "Intent:"
+      ]
+    },
+    "notes": "x.x as first message with no context falls back to password-safety starter lesson."
+  },
+  {
+    "id": "xx-first-msg-simplify-02",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": ["simplify"],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "password-safety starter lesson"
+      ],
+      "must_not_contain_in_prompt": [
+        "Original question to reteach",
+        "Intent:"
+      ]
+    },
+    "notes": "'simplify' alias as first message falls back to starter lesson."
+  },
+  {
+    "id": "xx-first-msg-again-03",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": ["explain again"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "password-safety starter lesson"
+      ],
+      "must_not_contain_in_prompt": [
+        "Original question to reteach",
+        "Intent:"
+      ]
+    },
+    "notes": "'explain again' alias as first message falls back to starter lesson; classifier notes conceptual opener."
+  },
+  {
+    "id": "xx-after-single-concept-04",
+    "category": "xx_confused",
+    "level": "advanced",
+    "turns": [
+      "Explain a firewall",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain a firewall",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "Original question to reteach",
+        "Explain a firewall"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "x.x immediately after conceptual question overrides teaching level and reteaches at beginner level."
+  },
+  {
+    "id": "xx-after-followups-05",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "Explain nmap -sV",
+      "what does that flag do?",
+      "give another example",
+      "one more",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain nmap -sV",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "Explain nmap -sV"
+      ],
+      "must_not_contain_in_prompt": [
+        "give another example",
+        "Intent:"
+      ]
+    },
+    "notes": "x.x after several follow-ups returns to the original tool question root, not intermediate turns."
+  },
+  {
+    "id": "xx-simplify-after-followups-06",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "What is TCP?",
+      "why does it need 3 packets?",
+      "simplify"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is TCP?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is TCP?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "'simplify' returns to original TCP concept root."
+  },
+  {
+    "id": "xx-explain-again-after-followups-07",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "What is DNS?",
+      "what does a resolver do?",
+      "explain again"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is DNS?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is DNS?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "'explain again' returns to original DNS concept root."
+  },
+  {
+    "id": "xx-after-explicit-topic-change-08",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": [
+      "Explain a firewall",
+      "new topic: explain TCP",
+      "give another example",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "explain TCP",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "explain TCP"
+      ],
+      "must_not_contain_in_prompt": [
+        "Explain a firewall"
+      ]
+    },
+    "notes": "x.x returns to the NEW topic after an explicit new topic marker, abandoning old firewall root."
+  },
+  {
+    "id": "xx-after-switch-topics-marker-09",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": [
+      "What is nmap?",
+      "Let's start a new topic - what is a hash?",
+      "simplify"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "what is a hash?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "what is a hash?"
+      ],
+      "must_not_contain_in_prompt": [
+        "What is nmap?"
+      ]
+    },
+    "notes": "New topic marker with hash topic sets root to hash; simplify reteaches hash."
+  },
+  {
+    "id": "xx-after-tool-change-10",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "What is nmap?",
+      "What is wireshark?",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is wireshark?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is wireshark?"
+      ],
+      "must_not_contain_in_prompt": [
+        "What is nmap?"
+      ]
+    },
+    "notes": "A new tool question changes root to the new tool; x.x reteaches wireshark."
+  },
+  {
+    "id": "xx-after-yara-condition-11",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "Explain yara rules",
+      "what is the condition section?",
+      "explain again"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain yara rules",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "Explain yara rules"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "Explain again after yara condition drilldown returns to original yara root."
+  },
+  {
+    "id": "xx-after-strings-12",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": [
+      "What does strings do?",
+      "how does it find bytes?",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What does strings do?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What does strings do?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "x.x returns to strings tool root."
+  },
+  {
+    "id": "xx-after-binwalk-13",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "What is binwalk?",
+      "what does -e do?",
+      "simplify"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is binwalk?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is binwalk?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "simplify returns to binwalk tool root after flag explanation."
+  },
+  {
+    "id": "xx-after-ghidra-14",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "What is ghidra?",
+      "show example",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is ghidra?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is ghidra?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "Teacher commands like 'show example' do not disrupt the root for x.x."
+  },
+  {
+    "id": "xx-after-volatility-15",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "What is volatility?",
+      "practice",
+      "explain again"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is volatility?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is volatility?"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent:"
+      ]
+    },
+    "notes": "Tutor command 'practice' preserves volatility root for explain again."
+  },
+  {
+    "id": "xx-side-question-returns-to-root-16",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": [
+      "What is a firewall?",
+      "how does TCP work?",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is a firewall?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is a firewall?"
+      ],
+      "must_not_contain_in_prompt": [
+        "how does TCP work?"
+      ]
+    },
+    "notes": "t83u decision 4: one tool-less side question, then x.x returns to the original firewall concept."
+  },
+  {
+    "id": "xx-several-side-questions-17",
+    "category": "xx_confused",
+    "level": "intermediate",
+    "turns": [
+      "Explain hashing",
+      "what is TCP?",
+      "what is a port?",
+      "how does DNS work?",
+      "simplify"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain hashing",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "Explain hashing"
+      ],
+      "must_not_contain_in_prompt": [
+        "what is TCP?",
+        "how does DNS work?"
+      ]
+    },
+    "notes": "t83u decision 4: several tool-less side questions in a row, then simplify still returns to the original concept."
+  },
+  {
+    "id": "xx-plain-language-new-topic-18",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": [
+      "What is a firewall?",
+      "how does TCP work?",
+      "let us talk about DNS now",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "DNS",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "DNS"
+      ],
+      "must_not_contain_in_prompt": [
+        "What is a firewall?"
+      ]
+    },
+    "notes": "t83u decision 4: an explicit plain-language request for a new topic resets the root, so x.x reteaches DNS."
+  },
+  {
+    "id": "xx-side-question-after-new-topic-19",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": [
+      "What is a firewall?",
+      "new topic: explain hashing",
+      "what is TCP?",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "explain hashing",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "explain hashing"
+      ],
+      "must_not_contain_in_prompt": [
+        "What is a firewall?",
+        "what is TCP?"
+      ]
+    },
+    "notes": "t83u decision 4: after an explicit new topic, a later tool-less side question does not replace the new root."
+  },
+  {
+    "id": "xx-weak-opener-then-first-question-20",
+    "category": "xx_confused",
+    "level": "beginner",
+    "turns": [
+      "hi",
+      "What is a firewall?",
+      "how does TCP work?",
+      "x.x"
+    ],
+    "expect": {
+      "final_intent": "unknown",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is a firewall?",
+      "is_reteach": true,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Reteach from the beginning",
+        "What is a firewall?"
+      ],
+      "must_not_contain_in_prompt": [
+        "how does TCP work?"
+      ]
+    },
+    "notes": "t83u decision 4: a greeting is not a concept; the first real question becomes the root, then a side question does not replace it."
+  }
+]

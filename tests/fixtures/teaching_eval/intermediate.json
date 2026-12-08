@@ -1,0 +1,328 @@
+[
+  {
+    "id": "inter-tcp-flags-01",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["How do TCP flags like SYN and ACK control a connection?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "How do TCP flags like SYN and ACK control a connection?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary",
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Intermediate explanation of TCP control flags."
+  },
+  {
+    "id": "inter-nmap-stealth-02",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["Why is an SYN stealth scan different from a full connect scan in nmap?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["nmap"],
+      "final_execution_requested": false,
+      "root": "Why is an SYN stealth scan different from a full connect scan in nmap?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Intermediate comparison of half-open SYN vs full TCP connect in nmap."
+  },
+  {
+    "id": "inter-wireshark-filters-03",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["Explain the difference between capture filters and display filters in wireshark"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["wireshark"],
+      "final_execution_requested": false,
+      "root": "Explain the difference between capture filters and display filters in wireshark",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Wireshark packet filtering mechanism comparison."
+  },
+  {
+    "id": "inter-yara-conditions-04",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["How do yara condition sections combine string matches?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["yara"],
+      "final_execution_requested": false,
+      "root": "How do yara condition sections combine string matches?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Intermediate yara rule syntax logic and conditions."
+  },
+  {
+    "id": "inter-strings-encoding-05",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["Why does the strings tool need different encoding options for unicode binaries?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["strings"],
+      "final_execution_requested": false,
+      "root": "Why does the strings tool need different encoding options for unicode binaries?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Character encodings in binary inspection with strings."
+  },
+  {
+    "id": "inter-binwalk-signatures-06",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["How does binwalk identify compressed filesystem headers inside firmware?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["binwalk"],
+      "final_execution_requested": false,
+      "root": "How does binwalk identify compressed filesystem headers inside firmware?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Signature scanning and carving internals in binwalk."
+  },
+  {
+    "id": "inter-ghidra-decomp-07",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["Why does ghidra decompiler output differ from raw assembly instructions?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["ghidra"],
+      "final_execution_requested": false,
+      "root": "Why does ghidra decompiler output differ from raw assembly instructions?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Reverse engineering control-flow graph and C-pseudocode representation."
+  },
+  {
+    "id": "inter-vol-profiles-08",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["How does volatility determine operating system data structures from memory?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["volatility"],
+      "final_execution_requested": false,
+      "root": "How does volatility determine operating system data structures from memory?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Kernel symbol tables and memory structure parsing in volatility."
+  },
+  {
+    "id": "inter-hash-collisions-09",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["What makes MD5 vulnerable to collisions compared to SHA-256?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What makes MD5 vulnerable to collisions compared to SHA-256?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Cryptographic hash security and collision attacks."
+  },
+  {
+    "id": "inter-dns-records-10",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["Explain the difference between A records and PTR records in DNS"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain the difference between A records and PTR records in DNS",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Forward vs reverse DNS pointer lookups."
+  },
+  {
+    "id": "inter-firewall-state-11",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["Why does a stateful firewall inspect connection tables?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Why does a stateful firewall inspect connection tables?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Stateful packet filtering tables and session tracking."
+  },
+  {
+    "id": "inter-malware-analysis-12",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["What is the difference between static and dynamic malware analysis?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is the difference between static and dynamic malware analysis?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Comparison of static disassembly vs behavioral sandboxing."
+  },
+  {
+    "id": "inter-log-analysis-13",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": [
+      "Explain common log formats",
+      "How do security information logs correlate authentication events?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain common log formats",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Multi-turn progression on defensive log analysis and event correlation. (t83u decision 4: the second question names no tool, so it is a side question and the root stays the first question.)"
+  },
+  {
+    "id": "inter-tshark-pcap-14",
+    "category": "intermediate",
+    "level": "intermediate",
+    "turns": ["How does tshark extract packet fields without running a graphical interface?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["tshark"],
+      "final_execution_requested": false,
+      "root": "How does tshark extract packet fields without running a graphical interface?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: intermediate"
+      ],
+      "must_not_contain_in_prompt": [
+        "Beginner glossary"
+      ]
+    },
+    "notes": "Command-line packet dissection mechanics using tshark."
+  }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "trb-nmap-perm-01",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["how do I fix nmap permission denied"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["nmap"],
+      "final_execution_requested": false,
+      "root": "how do I fix nmap permission denied",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Permission denied error on nmap raw socket operation."
+  },
+  {
+    "id": "trb-strings-notfound-02",
+    "category": "troubleshooting",
+    "level": "beginner",
+    "turns": ["strings: command not found"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["strings"],
+      "final_execution_requested": false,
+      "root": "strings: command not found",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Missing binary or environment PATH troubleshooting for strings."
+  },
+  {
+    "id": "trb-yara-syntax-03",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["My yara rule gives an error during compilation"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["yara"],
+      "final_execution_requested": false,
+      "root": "My yara rule gives an error during compilation",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Rule syntax parsing failure in yara rule definition."
+  },
+  {
+    "id": "trb-volatility-traceback-04",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["volatility keeps failing with a traceback"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["volatility"],
+      "final_execution_requested": false,
+      "root": "volatility keeps failing with a traceback",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Python exception traceback handling in volatility symbol loading."
+  },
+  {
+    "id": "trb-wireshark-interface-05",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["wireshark shows error: no such file or interface"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["wireshark"],
+      "final_execution_requested": false,
+      "root": "wireshark shows error: no such file or interface",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Interface binding and missing capture handle error in wireshark."
+  },
+  {
+    "id": "trb-binwalk-extract-fail-06",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["binwalk failed to extract: cannot find extractor module"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["binwalk"],
+      "final_execution_requested": false,
+      "root": "binwalk failed to extract: cannot find extractor module",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Extraction utility dependency failure in binwalk."
+  },
+  {
+    "id": "trb-ghidra-heap-crash-07",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["ghidra crashed with java exception out of memory"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["ghidra"],
+      "final_execution_requested": false,
+      "root": "ghidra crashed with java exception out of memory",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "JVM memory pool exhaustion during large binary decompilation in ghidra."
+  },
+  {
+    "id": "trb-tcp-connection-refused-08",
+    "category": "troubleshooting",
+    "level": "beginner",
+    "turns": ["why is my TCP connection refused on port 80?"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "why is my TCP connection refused on port 80?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Connection refused RST packet troubleshooting on port 80."
+  },
+  {
+    "id": "trb-dns-timedout-09",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["DNS lookup timed out on lab-host-01"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "DNS lookup timed out on lab-host-01",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "UDP packet loss or unresolvable domain timeout troubleshooting."
+  },
+  {
+    "id": "trb-firewall-access-denied-10",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["access denied when applying firewall table rules"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "access denied when applying firewall table rules",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Insufficient system capability or root privilege error in firewall management."
+  },
+  {
+    "id": "trb-tshark-root-priv-11",
+    "category": "troubleshooting",
+    "level": "intermediate",
+    "turns": ["tshark fails: capturing requires root privileges"],
+    "expect": {
+      "final_intent": "troubleshooting",
+      "final_followup": false,
+      "final_tools": ["tshark"],
+      "final_execution_requested": false,
+      "root": "tshark fails: capturing requires root privileges",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "exact error text"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Linux packet capture capability restriction troubleshooting for tshark."
+  }
+]

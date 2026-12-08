@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Engineering & Final Audit · MyCyberAI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/release_dashboard.css">
+  <script src="/static/release_dashboard.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="Return to MyCyberAI Home">
+          <span class="shield">M</span>
+          <span>MyCyberAI <small>RELEASE ENGINEERING & FINAL AUDIT</small></span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <span class="safety-badge" title="Verification framework only · No deployment or live network execution">
+          GOVERNANCE & AUDIT MODE · NO UNAPPROVED RELEASE
+        </span>
+        <a href="/static/tools_hub.html" class="nav-btn">Offline Tools Hub</a>
+        <a href="/static/academy.html" class="nav-btn">🎓 Kali Academy</a>
+        <a href="/static/investigation.html" class="nav-btn">🕵️ Investigation Lab</a>
+        <a href="/static/supervised_lab.html" class="nav-btn">🛡️ Supervised Lab</a>
+        <a href="/static/android_academy.html" class="nav-btn">🤖 Android Academy</a>
+        <a href="/static/research_center.html" class="nav-btn">🔬 Research Center</a>
+        <a href="/static/model_training.html" class="nav-btn">🧠 Model Training</a>
+        <a href="/static/mobile/index.html" class="nav-btn" style="border-color: #00e5ff; color: #00e5ff;">📱 Mobile Companion</a>
+        <a class="nav-btn" href="/static/agents.html">Agents Studio</a>
+        <a href="/" class="nav-btn">← Home</a>
+      </div>
+    </header>
+
+    <!-- Top Decision Banner -->
+    <section class="decision-banner" id="decision-banner">
+      <div class="decision-content">
+        <div class="decision-title">
+          <span class="decision-icon" id="decision-icon">⚠️</span>
+          <h2>Release Readiness Decision: <span id="decision-text">HOLD: Awaiting Sequential Integration & Independent Audit</span></h2>
+        </div>
+        <p class="decision-sub" id="decision-sub">No verification is implied by declarations or local reviewer labels. Release remains HOLD pending attributable receipts and independent review.</p>
+      </div>
+      <div class="decision-controls">
+        <button id="btn-refresh-manifest" class="btn btn-primary">Refresh Manifest</button>
+        <button id="btn-run-audit" class="btn btn-outline">Run Security Audit</button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-phases" role="tab">📦 Phase Integration Matrix</button>
+      <button class="tab-btn" data-tab="tab-tests" role="tab">🧪 Test Orchestration & Skipped Inventory</button>
+      <button class="tab-btn" data-tab="tab-security" role="tab">🛡️ Security Audit Findings</button>
+      <button class="tab-btn" data-tab="tab-checklist" role="tab">📋 Final Audit Checklist (Codex & Max)</button>
+      <button class="tab-btn" data-tab="tab-rollback" role="tab">🔄 Rollback & Recovery Procedures</button>
+      <button class="tab-btn" data-tab="tab-manifest" role="tab">📜 Full Release Manifest</button>
+    </nav>
+
+    <!-- Main Content Layout -->
+    <main class="main-content">
+      <!-- 1. PHASES INTEGRATION MATRIX TAB -->
+      <section id="tab-phases" class="tab-pane active">
+        <div class="panel-header">
+          <div>
+            <h3>Subsystem Integration Matrix (Phases 8–15)</h3>
+            <p class="text-muted">Progression states: FEATURE_BUILT → INTEGRATED → TESTED → AUDITED → RELEASE_APPROVED.</p>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Subsystem Name</th>
+                <th>Branch & Commit</th>
+                <th>Progression State</th>
+                <th>Test Evidence</th>
+                <th>Human Review Status</th>
+                <th>Real-Model Status</th>
+                <th>Browser Status</th>
+                <th>Android Status</th>
+              </tr>
+            </thead>
+            <tbody id="phases-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. TEST ORCHESTRATION TAB -->
+      <section id="tab-tests" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h3>Deterministic Test Orchestration & Results</h3>
+            <p class="text-muted">Manual self-reports remain unverified. Current results require attributable command receipts.</p>
+          </div>
+        </div>
+        <div class="stats-cards-row">
+          <div class="metric-card">
+            <span class="metric-val text-green" id="total-tests-ran">NOT RUN</span>
+            <span class="metric-lbl">Total Regression Tests Executed</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val text-green" id="total-passed-tests">NOT RUN</span>
+            <span class="metric-lbl">Verified pass count unavailable</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val text-amber" id="total-skipped-tests">NOT RUN</span>
+            <span class="metric-lbl">Skipped Tests (Inventoried)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val text-accent" id="dart-tests-ran">NOT RUN</span>
+            <span class="metric-lbl">Dart verification unavailable</span>
+          </div>
+        </div>
+        <div class="panel-header" style="margin-top: 20px;">
+          <h4>Skipped Test Inventory & Rationale</h4>
+        </div>
+        <div class="code-box" id="skipped-inventory-box">No current attributable receipt; no skipped-test inventory is claimed.</div>
+      </section>
+
+      <!-- 3. SECURITY AUDIT TAB -->
+      <section id="tab-security" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h3>Automated Security Audit & Findings</h3>
+            <p class="text-muted">Static source observations only; no runtime, device, browser or network verification.</p>
+          </div>
+        </div>
+        <div class="findings-list" id="findings-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 4. CHECKLIST TAB -->
+      <section id="tab-checklist" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h3>Final Review Checklist for Codex & Max</h3>
+            <p class="text-muted">Reproducible verification criteria covering functional correctness, teaching quality, safety boundaries, and rollback.</p>
+          </div>
+        </div>
+        <div class="checklist-grid" id="checklist-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 5. ROLLBACK & RECOVERY TAB -->
+      <section id="tab-rollback" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h3>Rollback Plans: No Restoration Executed</h3>
+            <p class="text-muted">HTTP controls describe plans only. No file, database, model or profile is restored.</p>
+          </div>
+        </div>
+        <div class="rollback-cards-grid">
+          <div class="rollback-card">
+            <h4>⚙️ Application Configuration Rollback</h4>
+            <p>Describe configuration recovery; no file is modified.</p>
+            <button class="btn btn-sm btn-outline" data-rollback="config" data-version="v0.4.0">Dry-Run Rehearsal</button>
+          </div>
+          <div class="rollback-card">
+            <h4>🗄️ Database Schema Downgrade</h4>
+            <p>Describe database recovery; no SQL is executed.</p>
+            <button class="btn btn-sm btn-outline" data-rollback="db_schema" data-version="v1">Dry-Run Rehearsal</button>
+          </div>
+          <div class="rollback-card">
+            <h4>🧠 Model Registry Reversion</h4>
+            <p>Describe model recovery; Phase 13 approval requirements remain in force.</p>
+            <button class="btn btn-sm btn-outline" data-rollback="model_registry" data-version="qwen2.5:7b">Dry-Run Rehearsal</button>
+          </div>
+          <div class="rollback-card">
+            <h4>📱 Mobile Profile Bundle Rollback</h4>
+            <p>Describe profile recovery; progress remains unchanged.</p>
+            <button class="btn btn-sm btn-outline" data-rollback="mobile_profile" data-version="clean_snapshot">Dry-Run Rehearsal</button>
+          </div>
+        </div>
+        <div id="rollback-output-box" class="code-box" style="margin-top: 16px; display: none;"></div>
+      </section>
+
+      <!-- 6. FULL RELEASE MANIFEST TAB -->
+      <section id="tab-manifest" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h3>Release Manifest JSON Document</h3>
+            <p class="text-muted">Collector snapshot. Hashes reference integrity, not factual truth or authenticated human identity.</p>
+          </div>
+        </div>
+        <pre class="manifest-code-block" id="manifest-json-display">Loading release manifest...</pre>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "expected_topics": {
+    "net-scan-timeout-a": "network_scanning",
+    "net-scan-timeout-b": "network_scanning",
+    "packet-capture-guide": "packet_analysis",
+    "packet-capture-mirror": "packet_analysis",
+    "packet-capture-near": "packet_analysis",
+    "detection-thresholds": "detection_engineering",
+    "yara-signatures": "malware_pattern_matching",
+    "firmware-binary-carving": "binary_analysis",
+    "ghidra-decompilation": "reverse_engineering",
+    "memory-artifacts": "memory_forensics",
+    "hashing-checksums": "hashing_integrity",
+    "lab-authorization-policy": "safety_ethics",
+    "lab-notebook-notes": "unclassified",
+    "advisory-examplegate-2019": "detection_engineering",
+    "advisory-examplegate-superseded": "detection_engineering",
+    "missing-citations-note": "unclassified",
+    "packet-capture-near-onechange": "packet_analysis"
+  },
+  "expected_duplicates": {
+    "packet-capture-mirror": {
+      "status": "duplicate_exact",
+      "duplicate_of": "packet-capture-guide"
+    },
+    "packet-capture-near": {
+      "status": "ingested",
+      "near_duplicate_of": null,
+      "note": "KNOWN LIMIT: three reworded sentences fall below the 0.8 five-word-shingle Jaccard threshold, so the engine treats this as a separate source."
+    },
+    "packet-capture-near-onechange": {
+      "status": "ingested_near_duplicate",
+      "near_duplicate_of": "packet-capture-guide"
+    }
+  }
+}

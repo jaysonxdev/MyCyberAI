@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "documents": [
+  {
+   "doc_id": "tcp-handshake",
+   "file": "tcp-handshake.md",
+   "sha256": "8d1a42c44608b706311e385f9330b1ef3c8c1e66d9515b2d7dab78444a83f068",
+   "title": "TCP connection setup (synthetic study note)"
+  },
+  {
+   "doc_id": "tcp-handshake-copy",
+   "file": "tcp-handshake-copy.md",
+   "sha256": "03116fa33eeb01af4cb4cb72a716176b162b894693908756883cb3231c7fe63d",
+   "title": "TCP connection setup (synthetic study note, mirrored copy)"
+  },
+  {
+   "doc_id": "port-scan-detection",
+   "file": "port-scan-detection.md",
+   "sha256": "f60944a3173634c869e91e1a1665cb9e53afa6f30c2c39aa89574622e8c71672",
+   "title": "Detecting scan bursts (synthetic study note)"
+  },
+  {
+   "doc_id": "yara-rules-basics",
+   "file": "yara-rules-basics.md",
+   "sha256": "a0bde0b12a53344807f6d50da31d630e73c50bb4c5f538e116390cc8ff445232",
+   "title": "YARA rule basics (synthetic study note)"
+  },
+  {
+   "doc_id": "binary-strings-analysis",
+   "file": "binary-strings-analysis.md",
+   "sha256": "8953db4579a5a124c3da3bdd6d8ccde61a49e7d454ec9c84f41de8b89b05aba0",
+   "title": "Reading printable text in a binary (synthetic study note)"
+  },
+  {
+   "doc_id": "hash-integrity",
+   "file": "hash-integrity.md",
+   "sha256": "32bcac0b1fc905f2f57ca552090e2d7970d31bbffad9ad2e33ffe6c4033c2084",
+   "title": "Hashes and file integrity (synthetic study note)"
+  },
+  {
+   "doc_id": "hash-integrity-mirror",
+   "file": "hash-integrity-mirror.md",
+   "sha256": "32bcac0b1fc905f2f57ca552090e2d7970d31bbffad9ad2e33ffe6c4033c2084",
+   "title": "Hashes and file integrity (synthetic study note)"
+  }
+ ]
+}

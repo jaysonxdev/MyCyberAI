@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <title>MyCyberAI · Cybersecurity Investigation Lab</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/investigation.css">
+</head>
+<body>
+  <div class="investigation-shell">
+    <!-- Top Header Navigation -->
+    <header class="investigation-header">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="MyCyberAI Home">
+          <span class="shield-badge">M</span>
+          <span class="brand-title">MyCyberAI</span>
+        </a>
+        <span class="header-separator">/</span>
+        <span class="header-title">🕵️ Cybersecurity Investigation Lab</span>
+        <span class="safety-pill" title="All operations run against synthetic fixtures only">SIMULATION ONLY · NO HOST EXECUTION</span>
+      </div>
+      <div class="header-actions">
+        <a href="/static/academy.html" class="nav-btn">🎓 Kali Academy</a>
+        <a href="/static/supervised_lab.html" class="nav-btn" style="border-color: #10b981; color: #34d399;">🛡️ Supervised Lab</a>
+        <a href="/static/android_academy.html" class="nav-btn" style="border-color: #a855f7; color: #c084fc;">🤖 Android Academy</a>
+        <a href="/static/research_center.html" class="nav-btn" style="border-color: #06b6d4; color: #38bdf8;">🔬 Research Center</a>
+        <a href="/static/model_training.html" class="nav-btn">Mock Model Evaluation</a> <a href="/static/tools_hub.html" class="nav-btn">Offline Tools Hub</a> <a href="/static/mobile/index.html" class="nav-btn">Offline Mobile Companion</a>
+        <a href="/" class="nav-btn">← Back to Workspace</a>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="investigation-main" id="main-content">
+      <!-- Scenario Browser View -->
+      <section id="scenario-browser-view" class="view-panel active">
+        <div class="hero-banner">
+          <span class="eyebrow">OFFLINE INCIDENT RESPONSE & TRIAGE</span>
+          <h1>Incident Investigation Scenarios</h1>
+          <p>
+            Investigate realistic cybersecurity incidents using synthetic telemetry, server logs, and forensic artifacts.
+            Formulate hypotheses, evaluate evidence, make containment decisions, and generate professional post-incident reports.
+          </p>
+        </div>
+
+        <div class="scenario-grid" id="scenarios-container" role="list" aria-label="Available investigation scenarios">
+          <!-- Populated by JavaScript -->
+          <div class="loading-state">Loading scenarios...</div>
+        </div>
+      </section>
+
+      <!-- Active Investigation Workspace View -->
+      <section id="investigation-workspace-view" class="view-panel" hidden>
+        <!-- Workspace Top Bar -->
+        <div class="workspace-topbar">
+          <div class="scenario-meta">
+            <button id="btn-back-to-catalog" class="btn-text">← Scenarios</button>
+            <h2 id="active-scenario-title">Scenario Title</h2>
+            <span id="active-scenario-badge" class="badge">Intermediate</span>
+          </div>
+          <div class="session-controls">
+            <span id="session-status-text" class="status-indicator">In Progress</span>
+            <button id="btn-pause-session" class="btn-secondary" title="Pause investigation">⏸️ Pause</button>
+            <button id="btn-restart-session" class="btn-secondary" title="Restart from beginning">🔄 Restart</button>
+            <button id="btn-view-report" class="btn-primary" hidden>📄 Final Incident Report</button>
+          </div>
+        </div>
+
+        <!-- Investigation Stepper / Timeline Bar -->
+        <nav class="investigation-stepper" aria-label="Investigation timeline steps" id="steps-stepper">
+          <!-- Populated dynamically: Step 1 Triage -> Step 2 Evidence -> Step 3 Hypotheses -> Step 4 Containment -> Step 5 Report -->
+        </nav>
+
+        <!-- Two-Column Investigation Layout -->
+        <div class="workspace-grid">
+          <!-- Left Column: Evidence Explorer -->
+          <div class="column-panel evidence-column">
+            <div class="panel-header">
+              <h3>📁 Evidence Artifacts</h3>
+              <span class="artifact-count" id="evidence-count-badge">0 Collected</span>
+            </div>
+            
+            <!-- Artifact Tabs -->
+            <div class="artifact-tabs" id="artifact-tabs-container" role="tablist">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Active Artifact Viewer -->
+            <div class="artifact-viewer-wrap">
+              <div class="artifact-meta-bar">
+                <span id="artifact-source-tag" class="source-tag">source: /var/log/auth.log</span>
+                <span id="artifact-type-tag" class="type-tag">log</span>
+                <button id="btn-collect-artifact" class="btn-sm btn-outline">🔖 Collect Evidence</button>
+              </div>
+              <div class="artifact-description" id="artifact-desc">
+                Artifact description text here.
+              </div>
+              <pre class="artifact-content" id="artifact-content-display" tabindex="0">
+                <!-- Content here -->
+              </pre>
+              <div class="artifact-notes-box">
+                <label for="artifact-notes-input">Analyst Inspection Notes:</label>
+                <textarea id="artifact-notes-input" rows="2" placeholder="Record key indicators or timestamps observed..."></textarea>
+                <button id="btn-save-notes" class="btn-sm btn-secondary">Save Notes</button>
+              </div>
+            </div>
+
+            <!-- Collected Evidence Binder -->
+            <div class="evidence-binder" id="evidence-binder-wrap">
+              <h4>📋 My Evidence Binder (<span id="binder-count">0</span>)</h4>
+              <ul id="binder-list" class="binder-items">
+                <li class="empty-hint">No artifacts collected yet. Click 'Collect Evidence' while inspecting.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Guided Decision & Findings Workspace -->
+          <div class="column-panel decision-column">
+            <!-- Active Step Card -->
+            <div class="step-card" id="step-decision-card">
+              <div class="step-card-header">
+                <span class="step-number-tag" id="step-number-display">Step 1 of 5</span>
+                <h3 id="step-title-display">Initial Triage</h3>
+              </div>
+              <p class="step-objective" id="step-objective-display">
+                Objective statement goes here.
+              </p>
+              <div class="step-prompt-box" id="step-prompt-display">
+                Prompt instruction text.
+              </div>
+
+              <!-- Hypothesis Selection (Visible on hypothesis step) -->
+              <div id="hypothesis-selection-box" class="form-group" hidden>
+                <label>Select Primary Hypothesis:</label>
+                <div class="hypotheses-list" id="hypotheses-radio-group">
+                  <!-- Radio cards populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Findings Submission Form -->
+              <form id="finding-submission-form" class="findings-form">
+                <div class="form-group">
+                  <label for="finding-claim-input">Investigative Finding & Analysis:</label>
+                  <textarea id="finding-claim-input" rows="4" required placeholder="Describe your technical analysis, observed attacker actions, and rationale..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Cite Supporting Evidence Artifacts (Required for credit):</label>
+                  <div id="evidence-checkbox-group" class="evidence-checkboxes">
+                    <!-- Checkboxes for available artifacts -->
+                  </div>
+                </div>
+
+                <div class="form-group" id="containment-input-group" hidden>
+                  <label for="containment-action-input">Containment Order & Actions:</label>
+                  <input type="text" id="containment-action-input" placeholder="e.g. Isolate host on VLAN, kill process PID 6104...">
+                </div>
+
+                <div class="form-group" id="defensive-input-group" hidden>
+                  <label for="defensive-recs-input">Defensive Recommendations & Hardening:</label>
+                  <input type="text" id="defensive-recs-input" placeholder="e.g. Enforce MFA, disable PasswordAuthentication, deploy LAPS...">
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary" id="btn-submit-finding">Submit Step Findings ➔</button>
+                </div>
+              </form>
+
+              <!-- Evaluation Feedback Card -->
+              <div id="step-evaluation-result" class="evaluation-card" hidden>
+                <div class="eval-header">
+                  <h4 id="eval-title">Evaluation Result</h4>
+                  <span id="eval-score-badge" class="score-badge">85%</span>
+                </div>
+                <div id="eval-feedback-content" class="eval-body markdown-rendered">
+                  <!-- Evaluation markdown output -->
+                </div>
+                <div class="eval-actions">
+                  <button id="btn-next-step" class="btn-primary" hidden>Proceed to Next Step ➔</button>
+                  <button id="btn-retry-step" class="btn-secondary" hidden>Revise Findings ↺</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Adaptive Tutor Assistant Pane -->
+            <div class="tutor-drawer" id="tutor-drawer-wrap">
+              <div class="tutor-drawer-header">
+                <h4>🤖 Adaptive Investigation Assistant</h4>
+                <div class="tutor-quick-actions">
+                  <button type="button" class="btn-pill" id="btn-quick-xx" title="Request simpler explanation">💡 x.x (Simplify)</button>
+                  <button type="button" class="btn-pill" id="btn-quick-goback" title="Return from side question">↩️ go back</button>
+                </div>
+              </div>
+              <div class="tutor-messages" id="tutor-chat-messages" tabindex="0">
+                <div class="tutor-msg bot">
+                  <p>Welcome, investigator. Inspect the evidence in the left panel. If any concept is unfamiliar, ask me a side question (e.g. <em>"What is SPF?"</em> or <em>"Explain reverse shells"</em>), or say <strong>x.x</strong> for a simpler explanation.</p>
+                </div>
+              </div>
+              <form id="tutor-chat-form" class="tutor-input-row">
+                <input type="text" id="tutor-chat-input" placeholder="Ask a question or type 'x.x'..." autocomplete="off">
+                <button type="submit" class="btn-sm btn-primary">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Structured Incident Report Modal / View -->
+      <section id="investigation-report-modal" class="modal-backdrop" hidden>
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3>📑 Incident Investigation Final Report</h3>
+            <div class="modal-actions">
+              <button id="btn-print-report" class="btn-secondary">🖨️ Print / Save</button>
+              <button id="btn-close-report" class="btn-close" aria-label="Close report">&times;</button>
+            </div>
+          </div>
+          <div class="modal-body" id="report-modal-body">
+            <!-- Dynamically populated report content -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/investigation.js"></script>
+</body>
+</html>

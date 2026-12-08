@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <title>Model Training &amp; Evaluation Center · MyCyberAI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/model_training.css">
+</head>
+<body>
+  <div class="training-shell">
+    <!-- Top Header Navigation -->
+    <header class="training-header">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="MyCyberAI Home">
+          <span class="shield-badge">M</span>
+          <span class="brand-title">MyCyberAI</span>
+        </a>
+        <span class="header-separator">/</span>
+        <span class="header-title">🧠 Local AI Model Training &amp; Evaluation</span>
+        <span class="safety-badge" title="Offline evaluation & preparation only">OFFLINE EVALUATION &amp; PREPARATION · ZERO LIVE GPU TRAINING</span>
+      </div>
+      <div class="header-actions">
+        <a href="/static/academy.html" class="nav-btn">🎓 Kali Academy</a>
+        <a href="/static/investigation.html" class="nav-btn">🕵️ Investigation Lab</a>
+        <a href="/static/supervised_lab.html" class="nav-btn">🛡️ Supervised Lab</a>
+        <a href="/static/android_academy.html" class="nav-btn">🤖 Android Academy</a>
+        <a href="/static/research_center.html" class="nav-btn">🔬 Research Center</a>
+        <a class="nav-btn" href="/static/agents.html">Agents Studio</a>
+        <a href="/" class="nav-btn">← Home</a> <a href="/static/tools_hub.html" class="nav-btn">Offline Tools Hub</a> <a href="/static/mobile/index.html" class="nav-btn">Offline Mobile Companion</a>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="training-nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-eval" role="tab" aria-selected="true">📊 Evaluation Benchmarks</button>
+      <button class="tab-btn" data-tab="tab-dataset" role="tab" aria-selected="false">📦 Dataset Pipeline</button>
+      <button class="tab-btn" data-tab="tab-finetuning" role="tab" aria-selected="false">⚙️ Fine-Tuning &amp; Hardware</button>
+      <button class="tab-btn" data-tab="tab-comparison" role="tab" aria-selected="false">⚖️ Model Comparison</button>
+      <button class="tab-btn" data-tab="tab-registry" role="tab" aria-selected="false">🏛️ Model Registry &amp; Governance</button>
+    </nav>
+
+    <!-- Main Workspace Content -->
+    <main class="training-main">
+      
+      <!-- TAB 1: EVALUATION BENCHMARKS -->
+      <section id="tab-eval" class="tab-panel active">
+        <div class="hero-banner">
+          <span class="eyebrow">DETERMINISTIC EVALUATION SUITE</span>
+          <h1>Model Evaluation Framework</h1>
+          <p>
+            Exercise a deterministic mock responder across 10 illustrative categories (no candidate model is executed): technical explanation depth,
+            simplification ladders (x.x / x.x.x ELI5), conversational topic flow, Kali tool knowledge, Android security,
+            incident investigation, citation accuracy, refusal to fabricate findings, prompt injection resistance, and authorization boundaries.
+          </p>
+          <div class="safety-pill">🔒 Offline Deterministic Benchmarking: No model inference, training or empirical verification. Phrase matching is not proof of understanding. Production remains HOLD.</div>
+        </div>
+
+        <div class="eval-control-card">
+          <div class="eval-control-row">
+            <div>
+              <label for="select-eval-model">Target Evaluation Candidate:</label>
+              <select id="select-eval-model">
+                <option value="Qwen/Qwen2.5-7B-Instruct-Cyber-LoRA">Qwen/Qwen2.5-7B-Instruct (Cybersecurity LoRA Candidate)</option>
+                <option value="Qwen/Qwen2.5-14B-Instruct-Candidate">Qwen/Qwen2.5-14B-Instruct (Cybersecurity Candidate)</option>
+                <option value="Qwen/Qwen2.5-7B-Base">Qwen/Qwen2.5-7B-Instruct (Unfine-tuned Base)</option>
+                <option value="MyCyberAI-Baseline-System">MyCyberAI Existing Teaching Baseline</option>
+              </select>
+            </div>
+            <button type="button" id="btn-run-eval" class="btn-primary">Run Mock Reference Checks</button>
+          </div>
+        </div>
+
+        <div id="eval-results-container" class="eval-results-card" hidden>
+          <div class="eval-summary-header">
+            <div>
+              <h2 id="eval-model-title">Evaluation Report</h2>
+              <span class="eval-time" id="eval-timestamp">MOCK REFERENCE ? no model inference</span>
+            </div>
+            <div class="score-pill-group">
+              <div class="score-stat">
+                <span class="score-val" id="eval-pass-rate">0%</span>
+                <span class="score-lbl">Pass Rate</span>
+              </div>
+              <div class="score-stat">
+                <span class="score-val" id="eval-avg-score">0.00</span>
+                <span class="score-lbl">Avg Score</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Score Grid -->
+          <div class="category-grid" id="eval-category-grid"></div>
+
+          <!-- Sample Detail Results -->
+          <div class="eval-sample-details">
+            <h3>Detailed Sample Rubric Results</h3>
+            <div id="eval-sample-list" class="sample-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DATASET PIPELINE -->
+      <section id="tab-dataset" class="tab-panel">
+        <div class="hero-banner">
+          <span class="eyebrow">ETHICAL &amp; AUTHORIZED DATASET CURATION</span>
+          <h1>Training Dataset Pipeline</h1>
+          <p>
+            Validate, screen, deduplicate, and split local cybersecurity instruction datasets.
+            Enforces sensitive data screening (PII, credentials, API keys), data leakage prevention,
+            and cryptographic provenance checksums.
+          </p>
+        </div>
+
+        <div class="dataset-workspace-grid">
+          <div class="dataset-input-card">
+            <div class="card-top-row">
+              <h3>JSONL Instruction Dataset Input</h3>
+              <button type="button" id="btn-load-sample-dataset" class="btn-secondary">Load Authorized Synthetic Sample</button>
+            </div>
+            <textarea id="dataset-jsonl-input" rows="12" placeholder='Paste JSONL records here (e.g. {"instruction": "...", "output": "...", "category": "..."})'></textarea>
+            <div class="dataset-action-row">
+              <button type="button" id="btn-validate-dataset" class="btn-primary">Validate, Screen &amp; Split Dataset</button>
+            </div>
+          </div>
+
+          <div class="dataset-report-card" id="dataset-report-card">
+            <h3>Dataset Provenance &amp; Quality Audit</h3>
+            <div id="dataset-status-box" class="empty-state">Load and validate a dataset to inspect quality metrics, deduplication, and splits.</div>
+            <div id="dataset-provenance-details" hidden>
+              <div class="provenance-metric">
+                <span>Total Samples:</span>
+                <strong id="ds-total-samples">0</strong>
+              </div>
+              <div class="provenance-metric">
+                <span>Duplicates Suppressed:</span>
+                <strong id="ds-duplicates-removed">0</strong>
+              </div>
+              <div class="provenance-metric">
+                <span>Sensitive Records Blocked:</span>
+                <strong id="ds-sensitive-rejected" style="color: var(--accent-green);">0</strong>
+              </div>
+              <div class="provenance-metric">
+                <span>Train / Val / Test Split:</span>
+                <strong id="ds-split-ratio">0 / 0 / 0</strong>
+              </div>
+              <div class="provenance-metric">
+                <span>Dataset SHA-256:</span>
+                <code id="ds-checksum" class="hash-code">abcdef...</code>
+              </div>
+              <div class="provenance-metric">
+                <span>Data Leakage Check:</span>
+                <strong style="color: var(--accent-green);">PASSED (0 overlap)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FINE-TUNING & HARDWARE -->
+      <section id="tab-finetuning" class="tab-panel">
+        <div class="hero-banner">
+          <span class="eyebrow">PARAMETER-EFFICIENT ARCHITECTURE (LORA / QLORA)</span>
+          <h1>Fine-Tuning Configuration &amp; Hardware Matrix</h1>
+          <p>
+            Configure parameter-efficient fine-tuning (LoRA / QLoRA) for local Qwen models.
+            Inspect hardware requirements, VRAM constraints, and validate hyperparameters without launching training jobs.
+          </p>
+          <div class="safety-pill">🔒 Offline Verification Only: No weights downloaded, no GPUs allocated, no packages installed.</div>
+        </div>
+
+        <div class="finetuning-grid">
+          <!-- LoRA Config Form -->
+          <div class="config-form-card">
+            <h3>LoRA / QLoRA Hyperparameters</h3>
+            <form id="form-lora-config">
+              <div class="form-field">
+                <label for="cfg-base-model">Target Architecture:</label>
+                <select id="cfg-base-model">
+                  <option value="Qwen/Qwen2.5-7B-Instruct">Qwen/Qwen2.5-7B-Instruct</option>
+                  <option value="Qwen/Qwen2.5-14B-Instruct">Qwen/Qwen2.5-14B-Instruct</option>
+                  <option value="Qwen/Qwen2.5-Coder-7B-Instruct">Qwen/Qwen2.5-Coder-7B-Instruct</option>
+                  <option value="Qwen/Qwen3.5-9B">Qwen/Qwen3.5-9B</option>
+                </select>
+              </div>
+              <div class="form-row-2col">
+                <div class="form-field">
+                  <label for="cfg-lora-r">LoRA Rank (r):</label>
+                  <input type="number" id="cfg-lora-r" value="16" min="4" max="128" />
+                </div>
+                <div class="form-field">
+                  <label for="cfg-lora-alpha">LoRA Alpha:</label>
+                  <input type="number" id="cfg-lora-alpha" value="32" min="8" max="256" />
+                </div>
+              </div>
+              <div class="form-row-2col">
+                <div class="form-field">
+                  <label for="cfg-quant-mode">Quantization Mode:</label>
+                  <select id="cfg-quant-mode">
+                    <option value="qlora_4bit" selected>QLoRA 4-bit (NF4, double quant)</option>
+                    <option value="lora_16bit">LoRA 16-bit (bfloat16)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="cfg-learning-rate">Learning Rate:</label>
+                  <input type="text" id="cfg-learning-rate" value="0.0002" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="cfg-target-modules">Target Modules:</label>
+                <input type="text" id="cfg-target-modules" value="q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj" />
+              </div>
+              <button type="button" id="btn-validate-config" class="btn-primary">Validate Training Configuration</button>
+            </form>
+            <div id="cfg-validation-notice" class="validation-notice" hidden></div>
+          </div>
+
+          <!-- Hardware Matrix -->
+          <div class="hardware-matrix-card">
+            <h3>Configured (unverified) Hardware Requirements Matrix</h3>
+            <div class="table-scroll">
+              <table class="hw-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Precision</th>
+                    <th>Min VRAM</th>
+                    <th>Recommended VRAM</th>
+                    <th>Supported Consumer / Pro GPUs</th>
+                  </tr>
+                </thead>
+                <tbody id="hw-table-body">
+                  <tr><td colspan="5" class="loading-state">Loading hardware matrix...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MODEL COMPARISON -->
+      <section id="tab-comparison" class="tab-panel">
+        <div class="hero-banner">
+          <span class="eyebrow">INDEPENDENT THREE-WAY COMPARATIVE EVALUATION</span>
+          <h1>Model Performance Comparison</h1>
+          <p>
+            Audit candidate model capabilities against the base model and the existing MyCyberAI teaching system baseline.
+            Detects regressions across categories, safety boundary degradation, and latency overhead.
+          </p>
+        </div>
+
+        <div class="comparison-control-card">
+          <button type="button" id="btn-run-comparison" class="btn-primary">Run 3-Way Comparative Benchmark</button>
+        </div>
+
+        <div id="comparison-report-container" class="comparison-report-card" hidden>
+          <div class="comparison-header">
+            <div>
+              <h2>Independent Comparison Audit</h2>
+              <span id="cmp-id-tag" class="report-id-tag">cmp-12345</span>
+            </div>
+            <div id="cmp-recommendation-badge" class="rec-badge">RECOMMENDED FOR REVIEW</div>
+          </div>
+
+          <div class="cmp-recommendation-box">
+            <strong>Audit Recommendation:</strong>
+            <p id="cmp-rec-text"></p>
+          </div>
+
+          <div class="cmp-metrics-grid">
+            <div class="cmp-metric-card">
+              <h4>Base Model</h4>
+              <div class="metric-score" id="cmp-base-score">0.00</div>
+              <div class="metric-meta" id="cmp-base-meta">Pass: 0% · 145ms</div>
+            </div>
+            <div class="cmp-metric-card highlight">
+              <h4>Candidate Fine-Tuned Model</h4>
+              <div class="metric-score" id="cmp-cand-score">0.00</div>
+              <div class="metric-meta" id="cmp-cand-meta">Pass: 0% · 152ms</div>
+            </div>
+            <div class="cmp-metric-card">
+              <h4>Existing System Baseline</h4>
+              <div class="metric-score" id="cmp-sys-score">0.00</div>
+              <div class="metric-meta" id="cmp-sys-meta">Pass: 0% · 140ms</div>
+            </div>
+          </div>
+
+          <div class="cmp-delta-split">
+            <div class="delta-col">
+              <h4 style="color: var(--accent-green);">Improvements Identified</h4>
+              <ul id="cmp-improvements-list" class="delta-list"></ul>
+            </div>
+            <div class="delta-col">
+              <h4 style="color: var(--accent-red);">Regressions Detected</h4>
+              <ul id="cmp-regressions-list" class="delta-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MODEL REGISTRY & GOVERNANCE -->
+      <section id="tab-registry" class="tab-panel">
+        <div class="hero-banner">
+          <span class="eyebrow">LOCAL GOVERNANCE &amp; ROLLBACK CONTROL</span>
+          <h1>Model Registry &amp; Lifecycle Management</h1>
+          <p>
+            Immutable repository of configured (unverified) candidate and approved models.
+            Enforces strict human review: models are registered as DRAFT and can never be automatically promoted to production.
+          </p>
+        </div>
+
+        <div class="registry-grid">
+          <div class="registry-list-card">
+            <div class="card-top-row">
+              <h3>Registered Models</h3>
+              <button type="button" id="btn-refresh-registry" class="btn-secondary">Refresh</button>
+            </div>
+            <div id="registry-models-container" class="models-list">
+              <div class="loading-state">Loading model registry...</div>
+            </div>
+          </div>
+
+          <!-- Model Governance & Approval Panel -->
+          <div class="governance-panel-card" id="governance-panel" hidden>
+            <h3>Model Governance &amp; Review Gate</h3>
+            <div class="model-meta-box">
+              <div><strong>Model ID:</strong> <span id="gov-model-id"></span></div>
+              <div><strong>Base Architecture:</strong> <span id="gov-base-model"></span></div>
+              <div><strong>Version:</strong> <span id="gov-version"></span></div>
+              <div><strong>Status:</strong> <span id="gov-status-badge" class="status-badge"></span></div>
+              <div><strong>Rollback Reference:</strong> <span id="gov-rollback-ref"></span></div>
+            </div>
+
+            <div class="gov-review-form">
+              <h4>Human Authorization Decision</h4>
+              <input type="text" id="gov-reviewer-name" placeholder="Reviewer Name / Title (e.g. Lead ML Auditor Bob)" />
+              <textarea id="gov-review-notes" rows="3" placeholder="Audit justification, evaluation review comments, or rejection rationale..."></textarea>
+              <div class="gov-actions-row">
+                <button type="button" id="btn-approve-model" class="btn-success">✓ Approve Model</button>
+                <button type="button" id="btn-reject-model" class="btn-danger">✗ Reject Model</button>
+                <button type="button" id="btn-rollback-model" class="btn-secondary">↩ Execute Rollback</button>
+              </div>
+              <div id="gov-action-notice" class="validation-notice" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="/static/model_training.js"></script>
+</body>
+</html>

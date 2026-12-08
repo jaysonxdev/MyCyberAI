@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <title>MyCyberAI · Supervised Cybersecurity Lab</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/supervised_lab.css">
+</head>
+<body>
+  <div class="supervised-shell">
+    <!-- Top Header Navigation -->
+    <header class="supervised-header">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="MyCyberAI Home">
+          <span class="shield-badge">M</span>
+          <span class="brand-title">MyCyberAI</span>
+        </a>
+        <span class="header-separator">/</span>
+        <span class="header-title">🛡️ Supervised Cybersecurity Lab</span>
+        <span class="safety-badge" title="Fail-closed authorization with offline simulation only">SIMULATION ONLY · NO HOST EXECUTION</span>
+      </div>
+      <div class="header-actions">
+        <a href="/static/academy.html" class="nav-btn">🎓 Academy</a>
+        <a href="/static/investigation.html" class="nav-btn">🕵️ Investigation Lab</a>
+        <a href="/static/android_academy.html" class="nav-btn" style="border-color: #a855f7; color: #c084fc;">🤖 Android Academy</a>
+        <a href="/static/research_center.html" class="nav-btn" style="border-color: #06b6d4; color: #38bdf8;">🔬 Research Center</a>
+        <a href="/static/model_training.html" class="nav-btn">Mock Model Evaluation</a> <a href="/static/tools_hub.html" class="nav-btn">Offline Tools Hub</a> <a href="/static/mobile/index.html" class="nav-btn">Offline Mobile Companion</a>
+        <a class="nav-btn" href="/static/agents.html">Agents Studio</a>
+        <a href="/" class="nav-btn">← Home</a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="supervised-main">
+      <!-- Exercise Catalog View (Visible when no active session) -->
+      <section id="exercise-catalog-view" class="view-panel active">
+        <div class="hero-banner">
+          <span class="eyebrow">FAIL-CLOSED AUTHORIZED PRACTICAL EXERCISES</span>
+          <h1>Supervised Practice Exercises</h1>
+          <p>
+            Perform practical cybersecurity exercises within strictly defined scopes. Every proposed action requires
+            explicit human review, risk assessment, and single-use approval. All actions run strictly in an offline,
+            inert deterministic simulator.
+          </p>
+        </div>
+
+        <div class="exercise-grid" id="exercises-container" role="list">
+          <div class="loading-state">Loading exercise catalog...</div>
+        </div>
+      </section>
+
+      <!-- Active Supervised Lab View -->
+      <section id="active-lab-view" class="view-panel" hidden>
+        <!-- Top Session Status Bar -->
+        <div class="session-topbar">
+          <div class="session-meta">
+            <button id="btn-back-exercises" class="btn-text">← Exercises</button>
+            <h2 id="session-exercise-title">Exercise Title</h2>
+            <span id="session-status-badge" class="status-badge active">ACTIVE</span>
+            <span id="session-id-display" class="session-id-tag">lab-12345</span>
+          </div>
+          <div class="session-actions">
+            <span id="session-action-quota" class="quota-pill">Actions: 0 / 50</span>
+            <span id="session-timer-display" class="timer-pill">Expires: 60m</span>
+            <button id="btn-pause-session" class="btn-sm btn-secondary">⏸️ Pause</button>
+            <button id="btn-cancel-session" class="btn-sm btn-secondary">Cancel</button>
+            <button id="btn-terminate-session" class="btn-sm btn-danger">Terminate</button>
+          </div>
+        </div>
+
+        <!-- Scope and Safety Banner -->
+        <div class="scope-banner" id="scope-summary-banner">
+          <div class="scope-item"><strong>Authorized Hosts:</strong> <span id="scope-hosts-val">lab-node-01.internal</span></div>
+          <div class="scope-item"><strong>Allowed Paths/Subnets:</strong> <span id="scope-paths-val">/etc/, /var/log/</span></div>
+          <div class="scope-item forbidden"><strong>Forbidden:</strong> <span id="scope-forbidden-val">*external*</span></div>
+        </div>
+
+        <!-- Workspace 2-Column Grid -->
+        <div class="lab-workspace-grid">
+          <!-- Left Column: Predefined Actions & Proposal Workflow -->
+          <div class="grid-col actions-col">
+            <!-- Exercise Actions Picker -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>⚡ Permissible Practical Actions</h3>
+                <span class="subtext">Select an action to formulate a proposal</span>
+              </div>
+              <div class="predefined-actions-list" id="predefined-actions-container">
+                <!-- Action buttons populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Proposed Action Review Card -->
+            <div class="panel-card proposal-card" id="proposal-review-card" hidden>
+              <div class="panel-header">
+                <h3>📋 Proposed Action Review</h3>
+                <span id="proposal-risk-badge" class="risk-badge low">RISK: LOW</span>
+              </div>
+              <div class="proposal-details">
+                <div class="detail-row">
+                  <span class="detail-label">Title:</span>
+                  <span id="prop-title-val" class="detail-val">List Directory</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Target:</span>
+                  <span id="prop-target-val" class="detail-val mono">lab-node-01.internal</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Command Preview:</span>
+                  <code id="prop-cmd-val" class="cmd-code">ls -la /</code>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Authorization TTL:</span>
+                  <span id="prop-ttl-val" class="detail-val">Expires in 10 minutes</span>
+                </div>
+                <div class="detail-row" id="prop-token-row" hidden>
+                  <span class="detail-label">Single-Use Token:</span>
+                  <span id="prop-token-val" class="detail-val mono text-cyan">tok-xyz123</span>
+                </div>
+              </div>
+
+              <!-- Explicit Approval Controls -->
+              <div class="approval-actions" id="approval-controls-wrap">
+                <div id="pending-controls">
+                  <p class="approval-warning">⚠️ Review command and target. Execution will run in the offline simulator.</p>
+                  <div class="btn-group">
+                    <button id="btn-approve-action" class="btn-primary">✅ Explicitly Approve</button>
+                    <button id="btn-deny-action" class="btn-secondary">❌ Deny Action</button>
+                  </div>
+                </div>
+
+                <div id="approved-controls" hidden>
+                  <p class="approval-success">✅ Action authorized. Single-use token issued.</p>
+                  <div class="btn-group">
+                    <button id="btn-execute-simulation" class="btn-accent">🚀 Run in Simulator</button>
+                    <button id="btn-revoke-approval" class="btn-secondary">Revoke Approval</button>
+                  </div>
+                </div>
+
+                <div id="decision-status-notice" class="decision-notice" hidden></div>
+              </div>
+            </div>
+
+            <!-- Adaptive Tutor Pane -->
+            <div class="panel-card tutor-card">
+              <div class="panel-header">
+                <h3>🤖 Supervised Lab Assistant</h3>
+                <div class="tutor-pills">
+                  <button id="btn-tutor-xx" class="pill-btn">💡 x.x (Simplify)</button>
+                  <button id="btn-tutor-goback" class="pill-btn">↩️ go back</button>
+                </div>
+              </div>
+              <div class="tutor-chat-box" id="tutor-chat-log" tabindex="0">
+                <div class="tutor-bubble bot">
+                  <p>Welcome to the Supervised Lab. Select an allowed action above. Every action will be checked against the authorized target scope and presented for your explicit approval before running in the offline simulator.</p>
+                </div>
+              </div>
+              <form id="tutor-form" class="tutor-input-row">
+                <input type="text" id="tutor-msg-input" placeholder="Ask a question or type 'x.x'..." autocomplete="off">
+                <button type="submit" class="btn-sm btn-primary">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Simulated Output Terminal & Cryptographic Audit -->
+          <div class="grid-col terminal-col">
+            <!-- Simulated Output Terminal -->
+            <div class="panel-card terminal-card">
+              <div class="panel-header terminal-header">
+                <div class="terminal-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="terminal-title">SIMULATED EXECUTION TERMINAL (INERT FIXTURE)</span>
+                <span class="terminal-pill">ZERO HOST ACCESS</span>
+              </div>
+              <div class="terminal-body" id="terminal-output-display" tabindex="0">
+                <pre class="terminal-pre">Ready for authorized simulated action.
+Select a permissible action on the left to begin.</pre>
+              </div>
+            </div>
+
+            <!-- Append-Only Audit Journal -->
+            <div class="panel-card audit-card">
+              <div class="panel-header">
+                <h3>📜 Cryptographic Audit Journal</h3>
+                <button id="btn-verify-audit" class="btn-sm btn-outline">🛡️ Verify Hash Chain</button>
+              </div>
+              <div id="audit-verify-status" class="verify-status-bar" hidden>
+                Chain Verified: All SHA-256 hashes intact.
+              </div>
+              <div class="audit-table-wrap">
+                <table class="audit-table" aria-label="Append-only audit trail">
+                  <thead>
+                    <tr>
+                      <th>Seq</th>
+                      <th>Time (UTC)</th>
+                      <th>Action</th>
+                      <th>Reason Code</th>
+                      <th>Hash</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-records-tbody">
+                    <tr><td colspan="5" class="empty-cell">No audit entries yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/supervised_lab.js"></script>
+</body>
+</html>

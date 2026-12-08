@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b1019">
+  <title>MyCyberAI · Mobile Companion</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/mobile/mobile.css">
+  <script src="/static/mobile/mobile.js" defer></script>
+</head>
+<body>
+  <div class="mobile-app">
+    <!-- Top Mobile Header -->
+    <header class="mobile-header">
+      <div class="header-brand">
+        <span class="shield">M</span>
+        <div class="brand-text">
+          <span class="brand-title">MyCyberAI</span>
+          <span class="brand-sub">OFFLINE MOBILE COMPANION</span>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="offline-badge">⚡ 100% Offline</span>
+        <a href="/" class="desktop-link" title="Return to Desktop Workspace">💻 Desktop</a>
+      </div>
+    </header>
+
+    <section id="storage-error" role="alert" hidden>
+      <p id="storage-error-message"></p>
+      <button id="storage-retry" type="button">Reload saved progress</button>
+      <button id="storage-recover" type="button" hidden>Recover progress with backup</button>
+    </section>
+    <!-- Main Mobile Content Area -->
+    <main class="mobile-main">
+      <!-- 1. HOME VIEW -->
+      <section id="view-home" class="mobile-view active">
+        <!-- Resume Banner -->
+        <div id="resume-banner" class="mobile-card highlight-card" style="display: none;">
+          <div class="card-header">
+            <span class="card-eyebrow">RESUME LAST LESSON</span>
+          </div>
+          <h2 id="resume-title" class="card-title"></h2>
+          <p id="resume-meta" class="card-meta"></p>
+          <button id="resume-btn" class="btn btn-primary btn-block">Continue Learning</button>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span id="stat-completed" class="stat-val text-accent">0</span>
+            <span class="stat-lbl">Lessons Completed</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-sims" class="stat-val text-green">0</span>
+            <span class="stat-lbl">Sim Labs Finished</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-bookmarks" class="stat-val text-purple">0</span>
+            <span class="stat-lbl">Bookmarks</span>
+          </div>
+        </div>
+
+        <!-- Learning Tracks List -->
+        <div class="section-title">Learning Tracks</div>
+        <div class="track-card" data-track="kali">
+          <div class="track-icon">🎓</div>
+          <div class="track-info">
+            <h3>Kali Learning Academy</h3>
+            <p>Linux administration, permissions, and Nmap recon</p>
+          </div>
+          <span class="track-arrow">→</span>
+        </div>
+        <div class="track-card" data-track="android">
+          <div class="track-icon">🤖</div>
+          <div class="track-info">
+            <h3>Android Security Academy</h3>
+            <p>APK structure, manifest triage, and keystore security</p>
+          </div>
+          <span class="track-arrow">→</span>
+        </div>
+
+        <!-- Simulated Labs Preview -->
+        <div class="section-title">Simulated Labs</div>
+        <div class="sim-preview-card" id="btn-open-sims">
+          <div class="sim-badge">SIMULATION ONLY · NO HOST / ADB EXECUTION</div>
+          <h3>Deterministic Cybersecurity Labs</h3>
+          <p>SSH brute force triage, fail-closed permission gates, and APK intent analysis.</p>
+          <button class="btn btn-outline btn-block">Open Sim Labs</button>
+        </div>
+      </section>
+
+      <!-- 2. TRACKS / LESSONS VIEW -->
+      <section id="view-lessons" class="mobile-view">
+        <div class="track-tabs">
+          <button class="track-tab active" data-tab="all">All Tracks</button>
+          <button class="track-tab" data-tab="kali">Kali Academy</button>
+          <button class="track-tab" data-tab="android">Android Academy</button>
+        </div>
+        <div id="lessons-list" class="cards-list">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- 3. LESSON READER VIEW -->
+      <section id="view-reader" class="mobile-view">
+        <div class="reader-nav">
+          <button id="reader-back" class="btn btn-sm">← Back</button>
+          <button id="reader-bookmark-btn" class="btn btn-sm btn-icon">★ Bookmark</button>
+        </div>
+        <div class="simplification-selector">
+          <button class="tier-btn active" data-tier="standard">Standard</button>
+          <button class="tier-btn" data-tier="xx">x.x Simpler</button>
+          <button class="tier-btn" data-tier="xxx">x.x.x ELI5</button>
+        </div>
+        <div class="reader-body">
+          <span id="reader-category" class="category-pill"></span>
+          <h2 id="reader-title"></h2>
+          <div id="reader-text" class="reader-content"></div>
+          <div id="reader-quiz-container" class="quiz-launcher" style="display: none;">
+            <button id="reader-quiz-btn" class="btn btn-green btn-block">Launch Practice Quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. QUIZ VIEW -->
+      <section id="view-quiz" class="mobile-view">
+        <div class="reader-nav">
+          <button id="quiz-back" class="btn btn-sm">← Return to Lesson</button>
+        </div>
+        <div id="quiz-result-banner" class="quiz-banner" style="display: none;"></div>
+        <h2 id="quiz-title" class="quiz-heading"></h2>
+        <div id="quiz-questions-list" class="quiz-questions"></div>
+        <button id="quiz-submit-btn" class="btn btn-primary btn-block" style="margin-top: 16px;">Submit Answers</button>
+      </section>
+
+      <!-- 5. SIMULATED LABS VIEW -->
+      <section id="view-sims" class="mobile-view">
+        <div class="safety-banner">
+          🛡️ SIMULATION ONLY · NO LIVE HOST / ADB / SCANNING
+        </div>
+        <div id="sims-list" class="cards-list">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- 6. SIMULATED RUNNER VIEW -->
+      <section id="view-sim-runner" class="mobile-view">
+        <div class="reader-nav">
+          <button id="sim-back" class="btn btn-sm">← Back to Labs</button>
+        </div>
+        <div class="scenario-context-box">
+          <span class="context-label">[SIMULATION ONLY · OFFLINE REHEARSAL]</span>
+          <p id="sim-scenario-desc"></p>
+        </div>
+        <h3 id="sim-step-title" class="step-title"></h3>
+        <p id="sim-step-instruction"></p>
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">simulated-terminal-session</span>
+          </div>
+          <pre id="sim-terminal-output" class="terminal-code"></pre>
+        </div>
+        <div class="sim-decision-box">
+          <h4 id="sim-decision-prompt"></h4>
+          <div id="sim-options-list"></div>
+          <button id="sim-submit-btn" class="btn btn-primary btn-block" disabled>Submit Decision</button>
+        </div>
+      </section>
+
+      <!-- 7. PROGRESS VIEW -->
+      <section id="view-progress" class="mobile-view">
+        <div class="section-title">Your Learning Journey</div>
+        <div class="mobile-card">
+          <div class="progress-bar-container">
+            <div class="progress-bar-header">
+              <span>Overall Completion</span>
+              <span id="progress-percent" class="text-accent font-bold">0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">Backup & Profile Portability</div>
+        <div class="mobile-card">
+          <p class="text-muted" style="margin-bottom: 12px; font-size: 13px;">
+            Export your offline progress, quiz scores, and bookmarks as a local JSON backup (checksum only; not authenticated).
+          </p>
+          <button id="btn-export-profile" class="btn btn-green btn-block">Export Profile Bundle</button>
+          <div id="export-output" class="export-box" style="display: none;"></div>
+        </div>
+      </section>
+
+      <!-- 8. SETTINGS VIEW -->
+      <section id="view-settings" class="mobile-view">
+        <div class="section-title">Preferences</div>
+        <div class="mobile-card">
+          <div class="setting-item">
+            <div>
+              <strong>Low Memory Mode</strong>
+              <div class="text-muted text-xs">Reduces memory usage for low-spec Android devices</div>
+            </div>
+            <input type="checkbox" id="setting-low-memory">
+          </div>
+          <div class="setting-item">
+            <div>
+              <strong>Enforce Offline Only</strong>
+              <div class="text-muted text-xs">Strictly disables external network access</div>
+            </div>
+            <input type="checkbox" id="setting-offline-only" checked disabled>
+          </div>
+        </div>
+
+        <div class="section-title">Future Desktop Sync (Mission 5)</div>
+        <div class="mobile-card">
+          <p class="text-muted text-xs" style="margin-bottom: 10px;">
+            Synchronization requires explicit pairing, mutual HMAC tokens, and conflict resolution. Disabled by default in this prototype.
+          </p>
+          <div class="setting-item">
+            <div>
+              <strong>Allow Desktop Sync (Mock)</strong>
+              <div class="text-muted text-xs">Enable mock pairing protocols</div>
+            </div>
+            <input type="checkbox" id="setting-allow-sync">
+          </div>
+          <button id="btn-request-pairing" class="btn btn-outline btn-block" style="margin-top: 10px; display: none;">
+            Request Pairing Code
+          </button>
+          <div id="pairing-notice" class="text-xs text-accent" style="margin-top: 8px; display: none;"></div>
+        </div>
+
+        <div class="section-title">Data Management</div>
+        <div class="mobile-card">
+          <button id="btn-reset-progress" class="btn btn-danger btn-block">Reset Learning Progress</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="mobile-nav">
+      <button class="nav-btn active" data-target="view-home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-btn" data-target="view-lessons">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Lessons</span>
+      </button>
+      <button class="nav-btn" data-target="view-sims">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">Sim Labs</span>
+      </button>
+      <button class="nav-btn" data-target="view-progress">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Progress</span>
+      </button>
+      <button class="nav-btn" data-target="view-settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

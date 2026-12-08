@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous Agents & Continuous Learning · MyCyberAI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/agents.css">
+  <script src="/static/agents.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="brand">
+        <a href="/" class="brand-link" aria-label="Return to MyCyberAI Home">
+          <span class="shield">A</span>
+          <span>MyCyberAI <small>UNIFIED AGENTS STUDIO</small></span>
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="/static/release_dashboard.html" class="nav-item">Dashboard</a>
+        <a href="/" class="nav-item">AI Teacher</a>
+        <a href="/static/academy.html" class="nav-item">Academy</a>
+        <a href="/static/tools_hub.html" class="nav-item">Tools Hub</a>
+        <a href="/static/supervised_lab.html" class="nav-item">Labs</a>
+        <a href="/static/research_center.html" class="nav-item">Research</a>
+        <a href="/static/model_training.html" class="nav-item">Models</a>
+        <a href="/static/agents.html" class="nav-item active">Agents</a>
+        <button type="button" id="btn-settings" class="nav-item btn-link">Settings</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-kill-switch" class="btn-kill-switch" title="Immediately terminate all running jobs and lock system down">
+          🛑 EMERGENCY KILL SWITCH
+        </button>
+        <div class="badge-offline" title="Strict offline isolation. No external networking.">
+          <span class="dot"></span>
+          <span>Offline Simulation</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- System State Banner -->
+      <section class="system-banner">
+        <div class="banner-left">
+          <h1>
+            <span>Unified Three-Agent System</span>
+            <span id="active-mode-pill" class="mode-badge badge-assistant">ASSISTANT</span>
+          </h1>
+          <p>
+            Central fail-closed agent orchestrator, continuous learning engine, and Telegram control bridge.
+            Strictly bounded execution with single-job RTX 3060 hardware safety.
+          </p>
+        </div>
+
+        <div class="banner-metrics">
+          <div class="metric-pill">
+            <span class="label">Current Mode</span>
+            <span id="stat-current-mode" class="value mode-assistant">Assistant</span>
+          </div>
+          <div class="metric-pill">
+            <span class="label">Permission Tier</span>
+            <span id="stat-perm-level" class="value" style="font-size: 0.85rem; color: #10b981;">READ_ONLY</span>
+          </div>
+          <div class="metric-pill">
+            <span class="label">Job Queue</span>
+            <span id="stat-queue-count" class="value">0 Active</span>
+          </div>
+          <div class="metric-pill">
+            <span class="label">Kill Switch</span>
+            <span id="stat-kill-switch" class="value" style="color: #10b981;">UNAVAILABLE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Agent Modes Section -->
+      <section>
+        <h2 class="section-title">
+          <span>🛡️</span>
+          <span>Select Operational Mode</span>
+        </h2>
+        <div class="agent-modes-grid">
+          <!-- Mode A: AI Hacking Assistant -->
+          <div id="card-mode-assistant" class="mode-card active-mode">
+            <div class="mode-card-header">
+              <div>
+                <h3 class="mode-title">Mode A: Hacking Assistant</h3>
+                <span class="mode-badge badge-assistant">Educational Mentor</span>
+              </div>
+              <div class="mode-icon">🤖</div>
+            </div>
+            <p class="mode-desc">
+              Conceptual tutor, secure code review, x.x / x.x.x simplification ladder, vulnerability explanations, and tool output interpretation.
+            </p>
+            <ul class="mode-features">
+              <li>Beginner, Intermediate, and Advanced guidance</li>
+              <li>x.x (Analogy) &amp; x.x.x (ELI5 Metaphor)</li>
+              <li>Buffer overflow &amp; SQLi review with non-executable code</li>
+              <li>Strictly non-executing (zero subprocesses)</li>
+            </ul>
+            <div class="mode-actions">
+              <button id="btn-select-assistant" class="btn-primary btn-action-active">Active Mode</button>
+              <button id="btn-query-assistant" class="btn-secondary">Ask Question</button>
+            </div>
+          </div>
+
+          <!-- Mode B: AI Penetration-Testing Agent -->
+          <div id="card-mode-pentester" class="mode-card">
+            <div class="mode-card-header">
+              <div>
+                <h3 class="mode-title">Mode B: Penetration Tester</h3>
+                <span class="mode-badge badge-pentester">Scope-Bound Assessment</span>
+              </div>
+              <div class="mode-icon">🛡️</div>
+            </div>
+            <p class="mode-desc">
+              Structured assessment workflows bound by explicit scope inventory and authorization tokens. Finding validation and CVSS scoring.
+            </p>
+            <ul class="mode-features">
+              <li>Target inventory validation &amp; ROE enforcement</li>
+              <li>Recon, Vulnerability Scan, &amp; Triage phases</li>
+              <li>Simulated evidence analysis (no real exploitation)</li>
+              <li>Standardized security assessment reports</li>
+            </ul>
+            <div class="mode-actions">
+              <button id="btn-select-pentester" class="btn-primary">Switch to Pentester</button>
+              <button id="btn-new-assessment" class="btn-secondary">Run Assessment</button>
+            </div>
+          </div>
+
+          <!-- Mode C: Autonomous Offensive Research Agent -->
+          <div id="card-mode-researcher" class="mode-card">
+            <div class="mode-card-header">
+              <div>
+                <h3 class="mode-title">Mode C: Research Agent</h3>
+                <span class="mode-badge badge-researcher">Autonomous Lab Trials</span>
+              </div>
+              <div class="mode-icon">🔬</div>
+            </div>
+            <p class="mode-desc">
+              Bounded autonomous research for isolated lab environments. Formulates testable hypotheses, executes simulated trials, and revises findings.
+            </p>
+            <ul class="mode-features">
+              <li>Hypothesis generation &amp; experiment planning</li>
+              <li>Simulated trial execution &amp; observation logging</li>
+              <li>Failure analysis &amp; hypothesis refinement</li>
+              <li>Chronological research journals and synthesis</li>
+            </ul>
+            <div class="mode-actions">
+              <button id="btn-select-researcher" class="btn-primary">Switch to Researcher</button>
+              <button id="btn-new-research" class="btn-secondary">New Research Run</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hardware Monitor & Continuous Learning Grid -->
+      <section class="dashboard-grid">
+        <!-- Panel 1: Hardware Resource Allocation -->
+        <div class="panel">
+          <h2 class="section-title">
+            <span>⚡</span>
+            <span>RTX 3060 Resource Allocation (12GB VRAM Target)</span>
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Enforces single active job execution policy. Rejects admission if budget is exceeded to prevent out-of-memory errors.
+          </p>
+          <div class="resource-gauges">
+            <div class="gauge-row">
+              <div class="gauge-header">
+                <span>VRAM Usage (Target: 8.0 GB max)</span>
+                <span id="gauge-vram-text">0.0 / 8.0 GB (0%)</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="gauge-vram-bar" class="gauge-bar-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="gauge-row">
+              <div class="gauge-header">
+                <span>Host RAM Allocation (Target: 10.0 GB max)</span>
+                <span id="gauge-ram-text">0.0 / 10.0 GB (0%)</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="gauge-ram-bar" class="gauge-bar-fill fill-ram" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="gauge-row">
+              <div class="gauge-header">
+                <span>Concurrent Active Job Slots</span>
+                <span id="gauge-slot-text">0 / 1 In Use (Available)</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="gauge-slot-bar" class="gauge-bar-fill" style="width: 0%; background: #10b981;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Admission Gate: <strong id="admission-status" style="color: #10b981;">PRIVILEGED CONTROLS DISABLED</strong></span>
+            <button id="btn-refresh-resources" class="btn-secondary" style="font-size: 0.75rem; padding: 4px 8px;">Refresh Metrics</button>
+          </div>
+        </div>
+
+        <!-- Panel 2: Continuous Learning Engine -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="section-title" style="margin-bottom: 0;">
+              <span>🧠</span>
+              <span>Continuous Learning Engine</span>
+            </h2>
+            <button id="btn-run-learning-cycle" class="btn-primary" style="flex: 0 0 auto; padding: 6px 12px; font-size: 0.8rem;">
+              Run Fixture Evaluation
+            </button>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Deterministic synthetic-fixture rubric checks only. No model evaluation, training or promotion is performed.
+          </p>
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div id="learn-cycles-count" class="metric-num">Unavailable</div>
+              <div class="metric-sub">Fixture Cycles Recorded</div>
+            </div>
+            <div class="metric-box">
+              <div id="learn-held-out-acc" class="metric-num" style="color: #10b981;">Not evaluated</div>
+              <div class="metric-sub">Model Accuracy</div>
+            </div>
+            <div class="metric-box">
+              <div id="learn-fp-rate" class="metric-num" style="color: #f59e0b;">Not evaluated</div>
+              <div class="metric-sub">Model False Positive Rate</div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; padding-top: 8px; border-top: 1px solid var(--border-color);">
+            <span>Fixture Overlap: <strong id="learn-contam-status" style="color: #10b981;">Not checked</strong></span>
+            <span>Promotion Gate: <strong style="color: #f59e0b;">HUMAN APPROVAL ONLY</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Job Queue Section -->
+      <section class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 class="section-title" style="margin-bottom: 0;">
+            <span>📋</span>
+            <span>Agent Job Queue &amp; State Controls</span>
+          </h2>
+          <button id="btn-refresh-jobs" class="btn-secondary" style="font-size: 0.75rem; padding: 4px 8px;">Refresh Queue</button>
+        </div>
+        <div class="jobs-table-container">
+          <table class="jobs-table">
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Mode</th>
+                <th>Title / Objective</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Submitted</th>
+                <th>Controls</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-table-body">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">
+                  No active or past agent jobs. Use the mode cards above to initiate a task.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Two-Column Section: Research Journal / Latest Report & Cryptographic Audit Ledger -->
+      <section class="dashboard-grid">
+        <!-- Panel 3: Research Journal & Report Viewer -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="section-title" style="margin-bottom: 0;">
+              <span>📄</span>
+              <span>Latest Assessment / Research Report</span>
+            </h2>
+            <button id="btn-copy-report" class="btn-secondary" style="font-size: 0.75rem; padding: 4px 8px;">Copy Report</button>
+          </div>
+          <div id="report-view-container" class="report-view">
+# No reports generated yet.
+
+Select Mode B to run a penetration testing assessment or Mode C to execute an autonomous research trial.
+Sanitized markdown output and evidence findings will appear here.
+          </div>
+        </div>
+
+        <!-- Panel 4: Tamper-Evident SHA-256 Audit Chain Ledger -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="section-title" style="margin-bottom: 0;">
+              <span>🔗</span>
+              <span>Cryptographic Audit Chain</span>
+            </h2>
+            <button id="btn-verify-chain" class="btn-primary" style="flex: 0 0 auto; font-size: 0.75rem; padding: 4px 10px;">
+              Verify Chain Integrity
+            </button>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">
+            Each action is recorded with SHA-256 hash chaining. Any database modification breaks verification.
+          </p>
+          <div id="audit-list-container" class="audit-list">
+            <div class="audit-item">
+              <span>System Initialization · Audit Ledger Active</span>
+              <span class="audit-hash">GENESIS</span>
+            </div>
+          </div>
+          <div style="font-size: 0.75rem; color: #10b981; display: flex; align-items: center; gap: 6px;">
+            <span>🛡️</span>
+            <span id="chain-status-text">Audit Chain Cryptographically Verified (0 Errors)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Telegram Control Interface Card -->
+      <section class="panel">
+        <h2 class="section-title">
+          <span>📱</span>
+          <span>Telegram Control Interface Bridge</span>
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; font-size: 0.85rem;">
+          <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Polling Status</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: #10b981; margin-top: 4px;">Active (Offline Simulated)</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Zero live network calls</div>
+          </div>
+          <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Allowlist Enforced</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--accent); margin-top: 4px;">User &amp; Chat ID Only</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Fail-closed authorization</div>
+          </div>
+          <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Pending Approvals</div>
+            <div id="stat-telegram-approvals" style="font-size: 1.1rem; font-weight: 700; color: #f59e0b; margin-top: 4px;">0 Required</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Requires explicit confirmation</div>
+          </div>
+          <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Available Commands</div>
+            <div style="font-family: monospace; font-size: 0.8rem; color: #cbd5e1; margin-top: 4px;">
+              /modes, /mode, /status, /learn, /research, /progress, /report, /pause, /resume, /stop
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal: Mode A Query Assistant -->
+    <div id="modal-query-assistant" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Ask Mode A Assistant</h3>
+          <button class="btn-close-modal btn-secondary" style="padding: 2px 8px;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="query-topic">Cybersecurity Topic or Code Snippet</label>
+            <input type="text" id="query-topic" class="form-input" placeholder="e.g. Linux file permissions, buffer overflow, SQL injection" value="Buffer overflow in C program">
+          </div>
+          <div class="form-group">
+            <label for="query-level">Teaching Level</label>
+            <select id="query-level" class="form-input">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="query-simplification">Simplification Ladder</label>
+            <select id="query-simplification" class="form-input">
+              <option value="0">Standard Explanation</option>
+              <option value="1">x.x Simplification (Plain Language Analogy)</option>
+              <option value="2">x.x.x ELI5 (Physical Toy Metaphor)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button class="btn-close-modal btn-secondary">Cancel</button>
+          <button id="btn-submit-query" class="btn-primary">Ask Assistant</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Mode B Run Assessment -->
+    <div id="modal-new-assessment" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Launch Mode B Assessment</h3>
+          <button class="btn-close-modal btn-secondary" style="padding: 2px 8px;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="assessment-target">Target IP / Hostname (Must match authorized scope)</label>
+            <input type="text" id="assessment-target" class="form-input" placeholder="Explicit approved scope required">
+          </div>
+          <p>Assessments disabled: no trusted scope issuer is enrolled. Text labels or tokens cannot grant authorization.</p>
+          <div class="form-group">
+            <label for="assessment-objective">Assessment Objective</label>
+            <input type="text" id="assessment-objective" class="form-input" placeholder="Inspect open ports and triage vulnerable services" value="Simulated assessment of test service on lab target">
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button class="btn-close-modal btn-secondary">Cancel</button>
+          <button id="btn-submit-assessment" class="btn-primary">Start Assessment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Mode C New Research Run -->
+    <div id="modal-new-research" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Initiate Mode C Autonomous Research</h3>
+          <button class="btn-close-modal btn-secondary" style="padding: 2px 8px;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="research-objective">Research Objective (Isolated Lab Environment)</label>
+            <input type="text" id="research-objective" class="form-input" placeholder="e.g. Investigate bounds-checking bypass in synthetic binary" value="Investigate bounds-checking bypass in synthetic binary">
+          </div>
+          <div class="form-group">
+            <label for="research-title">Research Study Title</label>
+            <input type="text" id="research-title" class="form-input" placeholder="e.g. Autonomous Binary Bounds Evaluation" value="Autonomous Binary Bounds Evaluation">
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button class="btn-close-modal btn-secondary">Cancel</button>
+          <button id="btn-submit-research" class="btn-primary">Launch Research Cycle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Kill Switch Confirmation -->
+    <div id="modal-kill-switch" class="modal-overlay">
+      <div class="modal-content" style="border-color: #ef4444;">
+        <div class="modal-header">
+          <h3 class="modal-title" style="color: #ef4444;">🚨 Confirm Emergency Kill Switch</h3>
+          <button class="btn-close-modal btn-secondary" style="padding: 2px 8px;">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 0.9rem; line-height: 1.5;">
+            Activating the kill switch will <strong>immediately cancel all running and queued jobs</strong>,
+            reset resource allocations, lock down the central agent controller, and record an immutable tamper-evident audit receipt.
+          </p>
+          <div class="form-group">
+            <label for="kill-switch-reason">Reason for emergency stop</label>
+            <input type="text" id="kill-switch-reason" class="form-input" placeholder="Operator initiated emergency halt" value="Operator initiated emergency halt">
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button class="btn-close-modal btn-secondary">Abort</button>
+          <button id="btn-confirm-kill-switch" class="btn-primary" style="background: #dc2626;">TRIGGER KILL SWITCH</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

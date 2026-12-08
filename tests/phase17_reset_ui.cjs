@@ -1,0 +1,12 @@
+"use strict";
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('static/agents.js','utf8');
+const start=source.indexOf('  btnKillSwitch?.addEventListener("click"');
+const end=source.indexOf('  document.getElementById("btn-confirm-kill-switch")',start);
+assert(start>0 && end>start);let click,modal=0;const messages=[];
+const context={currentSystemState:{kill_switch_active:true},btnKillSwitch:{addEventListener:(name,fn)=>{click=fn;}},alert:value=>messages.push(value),openModal:()=>modal++,modalKillSwitch:{},fetch:()=>{throw new Error('Must not attempt remote reset')}};
+vm.runInNewContext(source.slice(start,end),context,{timeout:1000});click();
+assert.equal(modal,0);assert.match(messages[0],/Remote reset is disabled/);assert.match(messages[0],/authenticated/);
+context.currentSystemState.kill_switch_active=false;click();assert.equal(modal,1);
+assert(!source.includes('MYCYBERAI_UNIFIED_RESET'));assert(!source.includes('/api/agents/kill-switch/reset'));
+console.log('PASS: active stop cannot submit credentials or reset remotely; inactive stop still opens engagement controls. VM event-handler double only.');

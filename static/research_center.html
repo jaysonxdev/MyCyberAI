@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <title>Cybersecurity Research Center · MyCyberAI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/research_center.css">
+</head>
+<body>
+  <div class="research-shell">
+    <!-- Top Header Navigation -->
+    <header class="research-header">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="MyCyberAI Home">
+          <span class="shield-badge">M</span>
+          <span class="brand-title">MyCyberAI</span>
+        </a>
+        <span class="header-separator">/</span>
+        <span class="header-title">🔬 Autonomous Cybersecurity Research Center</span>
+        <span class="safety-badge" title="Bounded offline orchestration only">BOUNDED OFFLINE RESEARCH · NO LIVE BROWSING / SCANNING</span>
+      </div>
+      <div class="header-actions">
+        <a href="/static/academy.html" class="nav-btn">🎓 Kali Academy</a>
+        <a href="/static/investigation.html" class="nav-btn">🕵️ Investigation Lab</a>
+        <a href="/static/supervised_lab.html" class="nav-btn">🛡️ Supervised Lab</a>
+        <a href="/static/android_academy.html" class="nav-btn">🤖 Android Academy</a>
+        <a href="/static/model_training.html" class="nav-btn">Mock Model Evaluation</a> <a href="/static/tools_hub.html" class="nav-btn">Offline Tools Hub</a> <a href="/static/mobile/index.html" class="nav-btn">Offline Mobile Companion</a>
+        <a class="nav-btn" href="/static/agents.html">Agents Studio</a>
+        <a href="/" class="nav-btn">← Home</a>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="research-nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-jobs" role="tab" aria-selected="true">🔬 Research Jobs</button>
+      <button class="tab-btn" data-tab="tab-reports" role="tab" aria-selected="false">📑 Reports &amp; Approval</button>
+      <button class="tab-btn" data-tab="tab-evidence" role="tab" aria-selected="false">📚 Evidence Library</button>
+      <button class="tab-btn" data-tab="tab-audit" role="tab" aria-selected="false">🛡️ Audit Trail</button>
+    </nav>
+
+    <!-- Main Workspace Content -->
+    <main class="research-main">
+      
+      <!-- TAB 1: RESEARCH JOBS -->
+      <section id="tab-jobs" class="tab-panel active">
+        <div class="hero-banner">
+          <span class="eyebrow">BOUNDED AUTONOMOUS REASONING PIPELINE</span>
+          <h1>Cybersecurity Research Jobs</h1>
+          <p>
+            Submit research inquiries regarding CVEs, threat actors, attack vectors, or defense architectures.
+            The orchestrator plans stages, queries approved offline repositories, checks for technical contradictions,
+            and synthesizes an evidence-backed report requiring human review before publication.
+          </p>
+          <div class="safety-pill">🔒 Strict Offline Bounds: Zero live browsing, zero remote scanning, zero autonomous Kali execution, duplicate suppression enabled.</div>
+        </div>
+
+        <!-- Submit New Research Inquiry -->
+        <div class="job-submission-card">
+          <h3>Submit Research Inquiry</h3>
+          <form id="form-submit-research">
+            <div class="form-row">
+              <input type="text" id="input-research-question" placeholder="e.g., Analyze CVE-2024-38077 Windows RDL RCE attack surface and mitigations..." required />
+              <button type="submit" class="btn-primary" id="btn-submit-job">Start Autonomous Research</button>
+            </div>
+            <div class="form-options">
+              <label>
+                Max Evidence Sources:
+                <select id="select-max-sources">
+                  <option value="3">3 Sources</option>
+                  <option value="5" selected>5 Sources</option>
+                  <option value="10">10 Sources</option>
+                </select>
+              </label>
+              <span class="hint-text">Pre-indexed sources: NVD Cache, CISA KEV Catalog, Vendor MSRC Bulletins, Synthetic Fixtures.</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Jobs Filter & List -->
+        <div class="jobs-view-container">
+          <div class="view-header">
+            <h3>Recent Research Jobs</h3>
+            <div class="filter-group">
+              <button class="filter-btn active" data-status="">All</button>
+              <button class="filter-btn" data-status="RUNNING">Running</button>
+              <button class="filter-btn" data-status="COMPLETED">Completed</button>
+              <button class="filter-btn" data-status="PAUSED">Paused</button>
+              <button class="filter-btn" data-status="FAILED">Failed</button>
+            </div>
+          </div>
+          <div id="jobs-list" class="jobs-list-grid">
+            <div class="loading-state">Loading research jobs...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: REPORTS & HUMAN REVIEW GATE -->
+      <section id="tab-reports" class="tab-panel">
+        <div class="reports-layout">
+          <aside class="reports-sidebar">
+            <div class="sidebar-top">
+              <h3>Available Reports</h3>
+              <span class="badge-count" id="reports-count-badge">0 Reports</span>
+            </div>
+            <div class="reports-list" id="sidebar-reports-list">
+              <div class="loading-state">Loading reports...</div>
+            </div>
+          </aside>
+
+          <!-- Report Viewer & Approval Section -->
+          <article class="report-viewer" id="report-viewer-container">
+            <div class="empty-state" id="report-empty-state">Select a research report from the list to review evidence, findings, and contradictions.</div>
+
+            <div id="report-content-wrapper" hidden>
+              <div class="report-header">
+                <div class="report-meta-top">
+                  <span class="report-id-tag" id="rep-id-display">rep-12345</span>
+                  <span class="status-badge" id="rep-review-badge">PENDING_REVIEW</span>
+                  <span class="watermark-pill" id="rep-watermark-pill">[OFFLINE RESEARCH ONLY]</span>
+                </div>
+                <h1 id="rep-title-display">Research Objective</h1>
+                <div class="rep-hash-box">
+                  <span class="label">Cryptographic Report Hash (SHA-256):</span>
+                  <code id="rep-hash-code">abcdef...</code>
+                </div>
+              </div>
+
+              <!-- Executive Summary -->
+              <div class="report-section">
+                <h3>Executive Summary</h3>
+                <p id="rep-exec-summary"></p>
+              </div>
+
+              <!-- Findings Breakdown -->
+              <div class="report-section">
+                <h3>Evidence-Backed Technical Findings</h3>
+                <div id="rep-findings-list" class="findings-list"></div>
+              </div>
+
+              <!-- Contradictions & Uncertainties -->
+              <div class="report-section" id="rep-contradictions-box">
+                <h3 style="color: var(--accent-amber);">Identified Contradictions &amp; Version Discrepancies</h3>
+                <div id="rep-contradictions-list"></div>
+              </div>
+
+              <!-- Source Citations (Provenanced) -->
+              <div class="report-section">
+                <h3>Cryptographically Verified Source Citations</h3>
+                <div id="rep-sources-list" class="sources-list"></div>
+              </div>
+
+              <!-- Limitations -->
+              <div class="report-section">
+                <h3>Limitations &amp; Boundaries</h3>
+                <p id="rep-limitations" class="limitations-text"></p>
+              </div>
+
+              <!-- Recommended Follow-ups -->
+              <div class="report-section">
+                <h3>Recommended Research Follow-ups</h3>
+                <ul id="rep-followups-list"></ul>
+              </div>
+
+              <!-- Human Review & Authorization Gate -->
+              <div class="human-review-card" id="human-review-panel">
+                <h4>🛡️ Human Review &amp; Publication Gate</h4>
+                <p>Every research report requires explicit human review and authorization before publication or downstream propagation.</p>
+                <div class="review-inputs-row">
+                  <input type="text" id="input-reviewer-id" placeholder="Reviewer Name / ID (e.g., Security Lead Alice)" />
+                  <input type="text" id="input-review-notes" placeholder="Review notes or justification for approval/rejection..." />
+                </div>
+                <div class="review-actions-row">
+                  <button type="button" class="btn-success" id="btn-approve-report">✓ Authorize &amp; Approve Report</button>
+                  <button type="button" class="btn-danger" id="btn-reject-report">✗ Reject Report / Request Changes</button>
+                </div>
+                <div id="review-status-notice" class="review-notice" hidden></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: EVIDENCE LIBRARY -->
+      <section id="tab-evidence" class="tab-panel">
+        <div class="evidence-container">
+          <div class="hero-banner">
+            <span class="eyebrow">APPROVED OFFLINE REPOSITORIES</span>
+            <h1>Local Evidence &amp; Intelligence Library</h1>
+            <p>
+              Inspect the pre-indexed local advisories, official CVE bulletins, CISA KEV entries, and synthetic research fixtures.
+              Every item is cryptographically fingerprinted to defend against source spoofing and citation fabrication.
+            </p>
+          </div>
+
+          <div class="evidence-search-row">
+            <input type="text" id="input-evidence-search" placeholder="Filter evidence by CVE, product, vendor, or keyword..." />
+            <button type="button" id="btn-search-evidence" class="btn-primary">Search Catalog</button>
+          </div>
+
+          <div id="evidence-catalog-grid" class="evidence-grid">
+            <div class="loading-state">Loading evidence records...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AUDIT TRAIL -->
+      <section id="tab-audit" class="tab-panel">
+        <div class="audit-container">
+          <div class="hero-banner">
+            <span class="eyebrow">IMMUTABLE GOVERNANCE</span>
+            <h1>Cryptographic Audit Trail</h1>
+            <p>
+              Immutable record of every autonomous planner action, extraction event, contradiction flag,
+              validation check, job lifecycle transition, and human approval signature.
+            </p>
+          </div>
+
+          <div class="audit-table-card">
+            <div class="audit-table-header">
+              <h3>System &amp; Orchestrator Event Log</h3>
+              <button type="button" id="btn-refresh-audit" class="btn-secondary">Refresh Audit Log</button>
+            </div>
+            <div class="table-scroll">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>Job ID</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body">
+                  <tr><td colspan="5" class="loading-state">Loading audit history...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="/static/research_center.js"></script>
+</body>
+</html>

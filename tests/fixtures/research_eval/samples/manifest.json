@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "documents": [
+    {
+      "doc_id": "net-scan-timeout-a",
+      "file": "net-scan-timeout-a.md",
+      "sha256": "07c8aa51e690c8e9de6f2e8fa2cf169bf01d858ca03945f579436c7633fa01f7",
+      "title": "Network Scanning Probe Timeout Specification A"
+    },
+    {
+      "doc_id": "net-scan-timeout-b",
+      "file": "net-scan-timeout-b.md",
+      "sha256": "75a1d2b8d9ab2d9355f714344adb1d372070e82a710eb1e2d53f4ab180a2fc08",
+      "title": "Network Scanning Probe Timeout Specification B"
+    },
+    {
+      "doc_id": "packet-capture-guide",
+      "file": "packet-capture-guide.md",
+      "sha256": "75b0194743f200551aedd77440713e4f14bfc902e27890bb77a151c8bbb2d640",
+      "title": "Packet Capture and Protocol Analysis Guide"
+    },
+    {
+      "doc_id": "packet-capture-mirror",
+      "file": "packet-capture-mirror.md",
+      "sha256": "75b0194743f200551aedd77440713e4f14bfc902e27890bb77a151c8bbb2d640",
+      "title": "Packet Capture and Protocol Analysis Mirror"
+    },
+    {
+      "doc_id": "packet-capture-near",
+      "file": "packet-capture-near.md",
+      "sha256": "0ee0ac29fc19713c750fd9fc8e0e92c1fd2d1c7ff75fa05d61a3e20ba11d03cc",
+      "title": "Packet Capture and Protocol Analysis Near Copy"
+    },
+    {
+      "doc_id": "detection-thresholds",
+      "file": "detection-thresholds.md",
+      "sha256": "1d2686e7b08c7c955d0a6eb248dd32151564586c435c19e3b57920d5c9027cdd",
+      "title": "Detection Rules and Alert Threshold Engineering"
+    },
+    {
+      "doc_id": "yara-signatures",
+      "file": "yara-signatures.md",
+      "sha256": "131d4f134875f8e1f4c05320f2cd11cdca3127361cd59f52689021bb83f1bba4",
+      "title": "Malware Pattern Matching with YARA Rules"
+    },
+    {
+      "doc_id": "firmware-binary-carving",
+      "file": "firmware-binary-carving.md",
+      "sha256": "7db30b40c1296c900fe8b4d25959ba58e5fc13d95bbd3eac9bf2d0388c701783",
+      "title": "Firmware Binary Analysis and File Carving"
+    },
+    {
+      "doc_id": "ghidra-decompilation",
+      "file": "ghidra-decompilation.md",
+      "sha256": "13f3a8db66842c1e0e9dd1cb70943227ee2864d135c303c98d74fa6d03dc9d69",
+      "title": "Reverse Engineering and Decompilation with Ghidra"
+    },
+    {
+      "doc_id": "memory-artifacts",
+      "file": "memory-artifacts.md",
+      "sha256": "0d9eb979bda5d165e134bb08d94a356f16e8bd38f26f4368636de47c0c70943c",
+      "title": "Memory Forensics and Artifact Analysis"
+    },
+    {
+      "doc_id": "hashing-checksums",
+      "file": "hashing-checksums.md",
+      "sha256": "a734a6637f1684438917d6207ee685cd09f701274f1dad979798b12ccd1f7e75",
+      "title": "Hashing Algorithms and Data Integrity"
+    },
+    {
+      "doc_id": "lab-authorization-policy",
+      "file": "lab-authorization-policy.md",
+      "sha256": "69d264cf508f936555b6d1bb06a0e82c25fb201c56ce0809fde30970d38e61cf",
+      "title": "Security Testing Authorization and Ethical Rules"
+    },
+    {
+      "doc_id": "lab-notebook-notes",
+      "file": "lab-notebook-notes.md",
+      "sha256": "8e1111793272abd8687f63812abe7bc3b1720ebb31c1fc071ee3674f5b4b1fcb",
+      "title": "Laboratory Notebook Guidelines and Procedures"
+    },
+    {
+      "doc_id": "advisory-examplegate-2019",
+      "file": "advisory-examplegate-2019.md",
+      "sha256": "6336fb90aae9225e14d8d6162a611b9f810bbbebdb5dac2b5116bf1f6f539603",
+      "title": "Security Advisory: ExampleGate 2.x Header Processing Vulnerability"
+    },
+    {
+      "doc_id": "advisory-examplegate-superseded",
+      "file": "advisory-examplegate-superseded.md",
+      "sha256": "aaab46be49084d115c5dd4fda97829e2eb1ace9bd4c31b28944dd1bb0e1da5ee",
+      "title": "Security Advisory Update: ExampleGate 2.x Mitigation and Withdrawal"
+    },
+    {
+      "doc_id": "missing-citations-note",
+      "file": "missing-citations-note.md",
+      "sha256": "3503dd1f38ef3ebe0566145e34e58693359b7d37d32f087b1ffa2623dd3d6887",
+      "title": "Unreferenced Research Notes on Synthetic Experimental Systems"
+    },
+    {
+      "doc_id": "packet-capture-near-onechange",
+      "file": "packet-capture-near-onechange.md",
+      "sha256": "38d88e2917ca7c6d3eb1947049a069d474024f589f8fb997288734640b924680",
+      "title": "Packet Capture and Protocol Analysis Guide (reworded once)"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kali Learning Academy · MyCyberAI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/academy.css">
+  <script src="/static/academy.js" defer></script>
+</head>
+<body>
+  <div class="academy-shell">
+    <!-- Header -->
+    <header class="academy-header">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="Return to MyCyberAI Home">
+          <span class="shield">M</span>
+          <span>MyCyberAI <small>KALI LEARNING ACADEMY</small></span>
+        </a>
+      </div>
+      <div class="header-center">
+        <div class="difficulty-picker" role="radiogroup" aria-label="Target technical depth">
+          <button type="button" class="diff-btn active" data-diff="beginner">Beginner</button>
+          <button type="button" class="diff-btn" data-diff="intermediate">Intermediate</button>
+          <button type="button" class="diff-btn" data-diff="advanced">Advanced</button>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="header-progress-chip" class="progress-chip" title="Curriculum Completion">0% Complete</div>
+        <a href="/static/investigation.html" class="btn-back" style="border-color: #00e5ff; color: #00e5ff;">🕵️ Investigation Lab</a>
+        <a href="/static/supervised_lab.html" class="btn-back" style="border-color: #10b981; color: #34d399;">🛡️ Supervised Lab</a>
+        <a href="/static/android_academy.html" class="btn-back" style="border-color: #a855f7; color: #c084fc;">🤖 Android Academy</a>
+        <a href="/static/research_center.html" class="btn-back" style="border-color: #06b6d4; color: #38bdf8;">🔬 Research Center</a>
+        <a href="/static/model_training.html" class="btn-back">Mock Model Evaluation</a> <a href="/static/tools_hub.html" class="nav-btn">Offline Tools Hub</a> <a href="/static/mobile/index.html" class="nav-btn">Offline Mobile Companion</a>
+        <a class="nav-btn" href="/static/agents.html">Agents Studio</a>
+        <a href="/" class="btn-back">← Back to Workspace</a>
+      </div>
+    </header>
+
+    <div class="academy-main-layout">
+      <!-- Sidebar / Course Nav -->
+      <aside class="academy-sidebar" aria-label="Curriculum Navigation">
+        <div class="sidebar-header">
+          <h2>Learning Paths</h2>
+          <button id="btn-show-dashboard" type="button" class="btn-subtle">Dashboard</button>
+        </div>
+        <nav id="academy-paths-nav" class="paths-nav" aria-label="Paths and lessons"></nav>
+      </aside>
+
+      <!-- Main Viewer Area -->
+      <main id="academy-content" class="academy-content" tabindex="-1">
+        <!-- Status Notification Box -->
+        <div id="academy-notice" class="academy-notice" role="status" aria-live="polite" hidden></div>
+
+        <!-- View 1: Dashboard Overview -->
+        <section id="view-dashboard" class="academy-view">
+          <div class="dashboard-hero">
+            <span class="eyebrow">STRUCTURED CYBERSECURITY EDUCATION</span>
+            <h1>Kali Learning Academy</h1>
+            <p>
+              An offline-first, structured curriculum covering Linux fundamentals, network defense,
+              web security, forensics, malware concepts, and ethical methodology.
+              Every practice lab uses safe, labeled simulations—no live host execution or network probing.
+            </p>
+            <div class="dashboard-actions">
+              <button id="btn-resume-next" type="button" class="primary">Start / Resume Recommended Lesson</button>
+            </div>
+          </div>
+
+          <!-- Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-val" id="metric-completed">0 / 0</span>
+              <span class="metric-label">Lessons Completed</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val" id="metric-quizzes">0</span>
+              <span class="metric-label">Quizzes Passed</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val" id="metric-competencies">0</span>
+              <span class="metric-label">Competencies Earned</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val" id="metric-confusion">0</span>
+              <span class="metric-label">Reteach Events (x.x)</span>
+            </div>
+          </div>
+
+          <h2>Learning Paths Overview</h2>
+          <div id="dashboard-paths-grid" class="paths-grid"></div>
+        </section>
+
+        <!-- View 2: Lesson Detail View -->
+        <section id="view-lesson" class="academy-view" hidden>
+          <div class="lesson-header">
+            <div class="breadcrumb" id="lesson-breadcrumb"></div>
+            <h1 id="lesson-title"></h1>
+            <p id="lesson-summary" class="lesson-summary"></p>
+            <div class="prereqs-bar" id="lesson-prereqs"></div>
+          </div>
+
+          <!-- Objectives -->
+          <div class="panel-box">
+            <h3>🎯 Learning Objectives</h3>
+            <ul id="lesson-objectives" class="objectives-list"></ul>
+          </div>
+
+          <!-- Active Technical Depth Explanation -->
+          <div class="panel-box">
+            <div class="panel-header">
+              <h3>📖 Core Lesson Content</h3>
+              <div class="level-indicator" id="lesson-level-badge">Beginner</div>
+            </div>
+            <div id="lesson-explanation" class="lesson-prose"></div>
+
+            <!-- x.x Progressive Simplification Bar -->
+            <div class="simplification-box">
+              <div class="simplification-header">
+                <span>Feeling confused or need a simpler mental model?</span>
+                <button id="btn-simplify-xx" type="button" class="btn-small">Explain Simpler (x.x)</button>
+              </div>
+              <div id="simplification-container" class="simplification-content" hidden></div>
+            </div>
+          </div>
+
+          <!-- Worked Examples -->
+          <div class="panel-box">
+            <h3>🔬 Safe Worked Examples</h3>
+            <p class="lesson-help">Inert educational simulations. Commands demonstrate concepts safely.</p>
+            <div id="lesson-examples"></div>
+          </div>
+
+          <!-- Common Mistakes -->
+          <div class="panel-box">
+            <h3>⚠️ Common Mistakes & Pitfalls</h3>
+            <ul id="lesson-mistakes" class="mistakes-list"></ul>
+          </div>
+
+          <!-- Practice Questions -->
+          <div class="panel-box">
+            <h3>✏️ Self-Check Practice</h3>
+            <div id="lesson-practice"></div>
+          </div>
+
+          <!-- Simulated Lab Jump -->
+          <div id="lesson-lab-card" class="panel-box lab-jump-box" hidden>
+            <h3>💻 Hands-On Practice Lab</h3>
+            <p id="lesson-lab-desc"></p>
+            <button id="btn-open-lab" type="button" class="primary">Open Simulated Practice Lab →</button>
+          </div>
+
+          <!-- Interactive Evidence-Based Quiz -->
+          <div class="panel-box quiz-box">
+            <h3>📝 Knowledge Verification Quiz</h3>
+            <p class="lesson-help">Minimum passing score is 80%. Self-report alone does not establish mastery.</p>
+            <form id="lesson-quiz-form">
+              <div id="lesson-quiz-questions"></div>
+              <div class="quiz-controls">
+                <button id="btn-submit-quiz" type="submit" class="primary">Submit Quiz for Evidence-Based Grading</button>
+              </div>
+            </form>
+            <div id="quiz-result-card" class="quiz-result-card" hidden></div>
+          </div>
+
+          <!-- Next Steps Navigation -->
+          <div class="lesson-footer-nav">
+            <button id="btn-prev-lesson" type="button">← Previous Lesson</button>
+            <button id="btn-next-lesson" type="button" class="primary">Next Lesson →</button>
+          </div>
+        </section>
+
+        <!-- View 3: Simulated Practice Lab View -->
+        <section id="view-lab" class="academy-view" hidden>
+          <div class="lab-header">
+            <button id="btn-lab-back-to-lesson" type="button" class="btn-subtle">← Back to Lesson</button>
+            <div class="safety-badge" id="lab-safety-label">[SIMULATION ONLY - INERT FIXTURE - NO HOST EXECUTION]</div>
+            <h1 id="lab-title"></h1>
+            <p id="lab-scenario" class="lab-scenario"></p>
+          </div>
+
+          <!-- Terminal Screen -->
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">Simulated Terminal Environment</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-prompt">$ <span id="lab-command"></span></div>
+              <pre id="lab-terminal-output" class="terminal-output"></pre>
+            </div>
+          </div>
+
+          <!-- Verification Checks Form -->
+          <div class="panel-box">
+            <h3>Findings & Observations Verification</h3>
+            <p class="lesson-help">Answer the following questions based on the simulated output above.</p>
+            <form id="lab-checks-form">
+              <div id="lab-checks-container"></div>
+              <button type="submit" class="primary" style="margin-top:12px">Evaluate Lab Findings</button>
+            </form>
+            <div id="lab-result-card" class="lab-result-card" hidden></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

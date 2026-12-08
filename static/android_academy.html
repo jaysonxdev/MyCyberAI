@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <title>Android Security & Reverse Engineering Academy · MyCyberAI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/android_academy.css">
+</head>
+<body>
+  <div class="android-shell">
+    <!-- Top Header Navigation -->
+    <header class="android-header">
+      <div class="header-left">
+        <a href="/" class="brand-link" aria-label="MyCyberAI Home">
+          <span class="shield-badge">M</span>
+          <span class="brand-title">MyCyberAI</span>
+        </a>
+        <span class="header-separator">/</span>
+        <span class="header-title">🤖 Android Security & Reverse Engineering Academy</span>
+        <span class="safety-badge" title="Offline static analysis and simulation only">OFFLINE STATIC ANALYSIS · NO HOST EXECUTION</span>
+      </div>
+      <div class="header-actions">
+        <a href="/static/academy.html" class="nav-btn">🎓 Kali Academy</a>
+        <a href="/static/investigation.html" class="nav-btn">🕵️ Investigation Lab</a>
+        <a href="/static/supervised_lab.html" class="nav-btn">🛡️ Supervised Lab</a>
+        <a href="/static/research_center.html" class="nav-btn" style="border-color: #06b6d4; color: #38bdf8;">🔬 Research Center</a>
+        <a href="/static/model_training.html" class="nav-btn">Mock Model Evaluation</a> <a href="/static/tools_hub.html" class="nav-btn">Offline Tools Hub</a> <a href="/static/mobile/index.html" class="nav-btn">Offline Mobile Companion</a>
+        <a href="/" class="nav-btn">← Home</a>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="android-nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-curriculum" role="tab" aria-selected="true">📚 Learning Academy</button>
+      <button class="tab-btn" data-tab="tab-analyzer" role="tab" aria-selected="false">🔍 APK Static Analyzer</button>
+      <button class="tab-btn" data-tab="tab-labs" role="tab" aria-selected="false">🧪 Simulated Android Labs</button>
+      <button class="tab-btn" data-tab="tab-progress" role="tab" aria-selected="false">📊 Progress & Mastery</button>
+    </nav>
+
+    <!-- Main Workspace Content -->
+    <main class="android-main">
+      
+      <!-- TAB 1: CURRICULUM -->
+      <section id="tab-curriculum" class="tab-panel active">
+        <div class="curriculum-layout">
+          <!-- Sidebar Lesson Selector -->
+          <aside class="lesson-sidebar">
+            <div class="sidebar-top">
+              <h3>Android Security Modules</h3>
+              <span class="badge-count" id="lesson-count-badge">12 Modules</span>
+            </div>
+            <div class="lesson-list" id="curriculum-lesson-list" role="navigation">
+              <div class="loading-state">Loading curriculum modules...</div>
+            </div>
+          </aside>
+
+          <!-- Lesson Viewer Area -->
+          <article class="lesson-viewer" id="lesson-viewer-container">
+            <div class="viewer-header">
+              <div class="header-category" id="lesson-category-tag">Core Platform Security</div>
+              <h1 id="lesson-title-display">Select a Lesson</h1>
+              <p id="lesson-desc-display" class="lesson-short-desc">Explore Android architecture, sandboxing, reverse engineering, and OWASP MASVS.</p>
+              
+              <!-- Tier Switcher -->
+              <div class="tier-switcher" role="radiogroup" aria-label="Technical depth">
+                <button type="button" class="tier-btn active" data-tier="beginner">Beginner</button>
+                <button type="button" class="tier-btn" data-tier="intermediate">Intermediate</button>
+                <button type="button" class="tier-btn" data-tier="advanced">Advanced</button>
+              </div>
+            </div>
+
+            <!-- x.x Simplification Ladder Controls -->
+            <div class="simplification-controls">
+              <span class="label">Simplification Ladder:</span>
+              <button type="button" id="btn-standard" class="ladder-btn active">Standard</button>
+              <button type="button" id="btn-xx" class="ladder-btn">Simplified (x.x)</button>
+              <button type="button" id="btn-xxx" class="ladder-btn">ELI5 (x.x.x)</button>
+              <button type="button" id="btn-go-back" class="ladder-btn" title="Return to previous topic">↩ Go Back</button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="lesson-content-body" id="lesson-body-text">
+              <div class="empty-state">Choose a lesson from the left menu to start learning.</div>
+            </div>
+
+            <!-- Worked Example Card -->
+            <div class="info-card worked-example-card" id="worked-example-box" hidden>
+              <h4>💡 Worked Technical Example</h4>
+              <pre><code id="worked-example-code"></code></pre>
+            </div>
+
+            <!-- Common Pitfalls Card -->
+            <div class="info-card common-mistakes-card" id="common-mistakes-box" hidden>
+              <h4>⚠️ Common Pitfalls & Mistakes</h4>
+              <ul id="common-mistakes-list"></ul>
+            </div>
+
+            <button type="button" id="btn-complete-reading" class="btn-primary">Mark reading complete</button>
+            <p id="reading-completion-status" role="status">Opening a lesson does not mark it complete.</p>
+
+            <!-- Comprehension Quiz -->
+            <div class="quiz-container" id="lesson-quiz-box" hidden>
+              <h3>📝 Knowledge Verification Quiz</h3>
+              <div id="quiz-question-list"></div>
+            </div>
+
+            <!-- Adaptive Chat Assistant -->
+            <div class="adaptive-chat-box">
+              <div class="chat-header">
+                <h4>🤖 Adaptive Android Security Tutor</h4>
+                <small>Ask questions, request simpler explanations, or test your comprehension.</small>
+              </div>
+              <div class="chat-messages" id="chat-messages-container"></div>
+              <div class="chat-input-row">
+                <input type="text" id="chat-input-field" placeholder="Ask a question, 'simplify this', 'x.x', or 'go back'..." />
+                <button type="button" id="chat-send-btn" class="btn-primary">Ask Tutor</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: APK STATIC ANALYZER -->
+      <section id="tab-analyzer" class="tab-panel">
+        <div class="analyzer-container">
+          <div class="hero-banner">
+            <span class="eyebrow">OFFLINE PURE-PYTHON STATIC INSPECTION</span>
+            <h1>Android APK Static Analyzer</h1>
+            <p>
+              Inspect Android packages in a sandboxed, read-only offline environment. Decodes AndroidManifest.xml
+              (including binary AXML chunks), extracts permissions, verifies exported components, checks META-INF signatures,
+              and maps findings directly to OWASP MASVS.
+            </p>
+            <div class="safety-pill">🔒 Fail-Closed Security: Zero host execution, zero live ADB, zero device connections, zip-bomb & path traversal defended.</div>
+          </div>
+
+          <!-- Upload / File Selection -->
+          <div class="upload-zone" id="apk-drop-zone">
+            <div class="upload-icon">📦</div>
+            <h3>Drop Android APK Here or Click to Browse</h3>
+            <p>Supported format: Standard .apk archive (Max 50 MB, strictly analyzed offline)</p>
+            <input type="file" id="apk-file-input" accept=".apk" hidden />
+            <button type="button" id="btn-browse-apk" class="btn-primary">Select APK File</button>
+            <button type="button" id="btn-load-synthetic-apk" class="btn-secondary">Load Sample Synthetic APK</button>
+          </div>
+
+          <!-- Analysis Loading Indicator -->
+          <div id="analyzer-loading" class="analyzer-loading" hidden>
+            <div class="spinner"></div>
+            <p id="analyzer-loading-text">Analyzing APK structure, manifest bytecode, and signature blocks...</p>
+          </div>
+
+          <!-- Analysis Results View -->
+          <div id="analyzer-results" class="analyzer-results" hidden>
+            <div class="results-header">
+              <div class="apk-meta-badge">
+                <span class="label">Package:</span>
+                <strong id="res-package-name">com.example.app</strong>
+              </div>
+              <div class="apk-meta-badge">
+                <span class="label">SHA-256:</span>
+                <code id="res-sha256" class="hash-code">abcdef...</code>
+              </div>
+              <div class="apk-meta-badge">
+                <span class="label">Size:</span>
+                <span id="res-file-size">1.2 MB</span>
+              </div>
+            </div>
+
+            <p id="analysis-limitations" role="status"></p>
+
+            <!-- Severity Counters Grid -->
+            <div class="severity-grid">
+              <div class="sev-card sev-critical">
+                <span class="count" id="count-critical">0</span>
+                <span class="name">CRITICAL</span>
+              </div>
+              <div class="sev-card sev-high">
+                <span class="count" id="count-high">0</span>
+                <span class="name">HIGH</span>
+              </div>
+              <div class="sev-card sev-medium">
+                <span class="count" id="count-medium">0</span>
+                <span class="name">MEDIUM</span>
+              </div>
+              <div class="sev-card sev-low">
+                <span class="count" id="count-low">0</span>
+                <span class="name">LOW</span>
+              </div>
+              <div class="sev-card sev-info">
+                <span class="count" id="count-info">0</span>
+                <span class="name">INFO</span>
+              </div>
+            </div>
+
+            <!-- Manifest Configuration Highlights -->
+            <div class="config-highlights-grid">
+              <div class="config-card" id="card-debuggable">
+                <span class="icon">🐛</span>
+                <span class="key">Debuggable:</span>
+                <strong id="val-debuggable">false</strong>
+              </div>
+              <div class="config-card" id="card-cleartext">
+                <span class="icon">🌐</span>
+                <span class="key">Cleartext Traffic:</span>
+                <strong id="val-cleartext">false</strong>
+              </div>
+              <div class="config-card" id="card-backup">
+                <span class="icon">💾</span>
+                <span class="key">Allow Backup:</span>
+                <strong id="val-backup">true</strong>
+              </div>
+              <div class="config-card" id="card-signing">
+                <span class="icon">🔏</span>
+                <span class="key">Signature:</span>
+                <strong id="val-signing">v1 Verified</strong>
+              </div>
+            </div>
+
+            <!-- Findings List -->
+            <div class="findings-container">
+              <h3>Security Findings (OWASP MASVS Aligned)</h3>
+              <div id="findings-list-wrapper"></div>
+            </div>
+
+            <!-- Component & Permission Breakdown -->
+            <div class="component-breakdown-grid">
+              <div class="breakdown-card">
+                <h4>Declared Permissions</h4>
+                <div id="breakdown-permissions" class="breakdown-list"></div>
+              </div>
+              <div class="breakdown-card">
+                <h4>Exported Components (Attack Surface)</h4>
+                <div id="breakdown-components" class="breakdown-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SIMULATED ANDROID LABS -->
+      <section id="tab-labs" class="tab-panel">
+        <div class="labs-container">
+          <div class="hero-banner">
+            <span class="eyebrow">DETERMINISTIC INERT EXERCISES</span>
+            <h1>Simulated Android Security Labs</h1>
+            <p>
+              Practice identifying and remediating Android security flaws in safe, offline simulated scenarios.
+              All exercises use synthetic, inert test fixtures with zero live host execution or device connection.
+            </p>
+          </div>
+
+          <div class="labs-grid" id="labs-list-container">
+            <div class="loading-state">Loading simulated labs...</div>
+          </div>
+
+          <!-- Active Lab Modal / Workspace -->
+          <div id="active-lab-modal" class="lab-modal" hidden>
+            <div class="lab-modal-content">
+              <div class="lab-modal-header">
+                <div>
+                  <h2 id="modal-lab-title">Lab Title</h2>
+                  <span id="modal-lab-diff" class="difficulty-badge">Intermediate</span>
+                </div>
+                <button type="button" id="btn-close-lab-modal" class="btn-close">×</button>
+              </div>
+
+              <div class="lab-modal-body">
+                <div class="scenario-box">
+                  <h4>Scenario:</h4>
+                  <p id="modal-lab-scenario"></p>
+                </div>
+
+                <div class="code-split">
+                  <div class="code-col">
+                    <h5>AndroidManifest.xml (Inert Synthetic Fixture)</h5>
+                    <pre><code id="modal-lab-manifest"></code></pre>
+                  </div>
+                  <div class="code-col">
+                    <h5>Decompiled Component Code (Inert Synthetic Fixture)</h5>
+                    <pre><code id="modal-lab-code"></code></pre>
+                  </div>
+                </div>
+
+                <div class="lab-objectives-box">
+                  <h4>Objectives:</h4>
+                  <ul id="modal-lab-objectives"></ul>
+                </div>
+
+                <div class="lab-submission-form">
+                  <h4>Your Security Analysis & Remediation</h4>
+                  <textarea id="lab-analysis-input" rows="4" placeholder="Detail the identified flaw(s), impact, and the exact remediation required..."></textarea>
+                  <div class="lab-submit-row">
+                    <button type="button" id="btn-submit-lab-analysis" class="btn-primary">Submit Analysis for Evaluation</button>
+                    <span id="modal-lab-hints" class="hint-text"></span>
+                  </div>
+                </div>
+
+                <!-- Lab Evaluation Result Display -->
+                <div id="lab-evaluation-result" class="lab-result-card" hidden>
+                  <h4 id="eval-result-heading">Evaluation Result</h4>
+                  <p id="eval-result-feedback"></p>
+                  <ul id="eval-result-details"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROGRESS & MASTERY -->
+      <section id="tab-progress" class="tab-panel">
+        <div class="progress-dashboard-container">
+          <div class="hero-banner">
+            <span class="eyebrow">READING & QUIZ RECORD</span>
+            <h1>Your Android Security Learning Record</h1>
+            <p>Track completed curriculum modules, quiz comprehension scores, APK audits, and simulated lab performance.</p>
+          </div>
+
+          <p id="legacy-progress-status" role="status"></p>
+
+          <!-- Progress Counters Grid -->
+          <div class="stats-overview-grid">
+            <div class="stat-card">
+              <span class="stat-num" id="stat-lessons-completed">0 / 12</span>
+              <span class="stat-label">Modules Completed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="stat-quiz-accuracy">0%</span>
+              <span class="stat-label">Quiz Accuracy</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="stat-apks-analyzed">0</span>
+              <span class="stat-label">APKs Statically Analyzed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="stat-labs-completed">0 / 7</span>
+              <span class="stat-label">Simulated Labs Passed</span>
+            </div>
+          </div>
+
+          <div class="progress-detail-card">
+            <h3>Completed Curriculum Modules</h3>
+            <div id="progress-lessons-table" class="detail-table"></div>
+          </div>
+
+          <div class="progress-detail-card">
+            <h3>Completed Simulated Labs</h3>
+            <div id="progress-labs-table" class="detail-table"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="/static/android_academy.js"></script>
+</body>
+</html>

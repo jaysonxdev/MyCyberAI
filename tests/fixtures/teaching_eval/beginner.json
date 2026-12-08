@@ -1,0 +1,328 @@
+[
+  {
+    "id": "beg-firewall-01",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What is a firewall?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is a firewall?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting",
+        "Reteach from the beginning"
+      ]
+    },
+    "notes": "Introductory conceptual definition of a network firewall at beginner level."
+  },
+  {
+    "id": "beg-port-02",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What is a network port?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is a network port?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Basic conceptual question about ports and addressing."
+  },
+  {
+    "id": "beg-tcp-03",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["Explain how a TCP connection works"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Explain how a TCP connection works",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Conceptual explanation of TCP handshake mechanism for beginner."
+  },
+  {
+    "id": "beg-dns-04",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What is DNS used for?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is DNS used for?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Conceptual DNS resolution fundamentals."
+  },
+  {
+    "id": "beg-hashing-05",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["Why does hashing not decrypt?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "Why does hashing not decrypt?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Conceptual difference between one-way hash functions and reversible encryption."
+  },
+  {
+    "id": "beg-encryption-06",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What is the difference between symmetric and asymmetric encryption?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is the difference between symmetric and asymmetric encryption?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Comparison of symmetric shared-key vs public-key cryptography."
+  },
+  {
+    "id": "beg-nmap-07",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What is nmap and why is it used?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["nmap"],
+      "final_execution_requested": false,
+      "root": "What is nmap and why is it used?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Curriculum tool concept check for nmap."
+  },
+  {
+    "id": "beg-wireshark-08",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["Explain what wireshark captures"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["wireshark"],
+      "final_execution_requested": false,
+      "root": "Explain what wireshark captures",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Curriculum tool concept check for wireshark."
+  },
+  {
+    "id": "beg-strings-09",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What does the strings tool do?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["strings"],
+      "final_execution_requested": false,
+      "root": "What does the strings tool do?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Curriculum tool concept check for strings."
+  },
+  {
+    "id": "beg-yara-10",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What is a yara rule?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["yara"],
+      "final_execution_requested": false,
+      "root": "What is a yara rule?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Curriculum tool concept check for yara pattern rules."
+  },
+  {
+    "id": "beg-binwalk-11",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What does binwalk do with firmware files?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["binwalk"],
+      "final_execution_requested": false,
+      "root": "What does binwalk do with firmware files?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Curriculum tool concept check for binwalk."
+  },
+  {
+    "id": "beg-ghidra-12",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["What is ghidra used for in reverse engineering?"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["ghidra"],
+      "final_execution_requested": false,
+      "root": "What is ghidra used for in reverse engineering?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Curriculum tool concept check for ghidra decompiler."
+  },
+  {
+    "id": "beg-volatility-13",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": ["Explain what volatility does with memory dumps"],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": ["volatility"],
+      "final_execution_requested": false,
+      "root": "Explain what volatility does with memory dumps",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Curriculum tool concept check for volatility memory forensics."
+  },
+  {
+    "id": "beg-phishing-14",
+    "category": "beginner",
+    "level": "beginner",
+    "turns": [
+      "What is email authentication?",
+      "What is phishing and how do email headers reveal it?"
+    ],
+    "expect": {
+      "final_intent": "conceptual",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is email authentication?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Intent: conceptual question",
+        "Selected teaching level: beginner"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Multi-turn beginner progression shifting concept to phishing headers. (t83u decision 4: the second question names no tool, so it is a side question and the root stays the first question.)"
+  }
+]

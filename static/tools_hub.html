@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cybersecurity Tools Hub · MyCyberAI</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/tools_hub.css">
+  <script src="/static/tools_hub.js" defer></script>
+</head>
+<body>
+  <div class="th-shell">
+    <!-- Top Navigation Bar -->
+    <header class="th-header">
+      <div class="th-brand">
+        <a href="/" class="brand-link" aria-label="Return to MyCyberAI Home">
+          <span class="shield">M</span>
+          <span>MyCyberAI <small>CYBERSECURITY TOOLS HUB</small></span>
+        </a>
+      </div>
+
+      <!-- Required Hub Navigation -->
+      <nav class="th-nav" aria-label="Primary navigation">
+        <a href="/static/release_dashboard.html" class="nav-item">Dashboard</a>
+        <a href="/" class="nav-item">AI Teacher</a>
+        <a href="/static/academy.html" class="nav-item">Academy</a>
+        <a href="/static/tools_hub.html" class="nav-item active">Tools Hub</a>
+        <a href="/static/supervised_lab.html" class="nav-item">Labs</a>
+        <a href="/static/research_center.html" class="nav-item">Research</a>
+        <a href="/static/model_training.html" class="nav-item">Models</a>
+        <button type="button" id="btn-settings" class="nav-item btn-link">Settings</button>
+      </nav>
+
+      <div class="th-header-actions">
+        <div class="status-badge" title="Zero real Kali tool execution. Offline simulated learning only.">
+          <span class="status-dot"></span>
+          <span>Simulation Mode</span>
+        </div>
+        <a class="nav-btn" href="/static/agents.html">Agents Studio</a>
+        <a href="/" class="btn-return">← Back to Workspace</a>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <p role="note">OFFLINE CATALOG AND SIMULATIONS ONLY. Local history is unverified; reviewer labels are not authenticated. No experimental verification, installed tool or measured disk capacity is established.</p>
+    <main class="th-main">
+      <!-- Hero Banner -->
+      <section class="th-hero">
+        <div class="hero-text">
+          <span class="eyebrow">DEFENSIVE &amp; OFFENSIVE SECURITY KNOWLEDGE</span>
+          <h1>Cybersecurity Tools Hub</h1>
+          <p>
+            Curated 32-repository GitHub intelligence catalog, native Kali Linux tool curriculum,
+            and offline simulation framework. Zero live host execution.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-tools">Unavailable</span>
+            <span class="stat-label">Total Tools</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-github-tools">Unavailable</span>
+            <span class="stat-label">GitHub Repositories</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-kali-tools">Unavailable</span>
+            <span class="stat-label">Kali Native Tools</span>
+          </div>
+          <div class="stat-card highlight">
+            <span class="stat-value" id="stat-disk-usage">Unmeasured (plan estimates only)</span>
+            <span class="stat-label">Kali Tools Disk Ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Navigation Tabs -->
+      <div class="th-section-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="github-tab" role="tab" aria-selected="true">
+          📦 GitHub Projects (32)
+        </button>
+        <button type="button" class="tab-btn" data-tab="kali-tab" role="tab" aria-selected="false">
+          🐉 Kali Linux Tools
+        </button>
+        <button type="button" class="tab-btn" data-tab="storage-tab" role="tab" aria-selected="false">
+          💾 Kali Storage Plan (/opt/mycyberai-tools)
+        </button>
+        <button type="button" class="tab-btn" data-tab="manifest-tab" role="tab" aria-selected="false">
+          📋 Download Manifest
+        </button>
+      </div>
+
+      <!-- Search & Category Filter Toolbar -->
+      <section class="th-toolbar" id="filter-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="tool-search-input" placeholder="Search by tool name, purpose, flag, or keywords..." aria-label="Search tools">
+          <button type="button" id="btn-clear-search" class="btn-clear" hidden>✕</button>
+        </div>
+        <div class="filter-controls">
+          <label for="category-select" class="sr-only">Category</label>
+          <select id="category-select" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+
+          <label for="priority-select" class="sr-only">Priority</label>
+          <select id="priority-select" aria-label="Filter by priority">
+            <option value="all">All Priorities</option>
+            <option value="P1">P1 - Core Triage</option>
+            <option value="P2">P2 - Near-Term</option>
+            <option value="P3">P3 - High Privilege/Cloud</option>
+            <option value="P4">P4 - AI/Experimental</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Notification Alert Box -->
+      <div id="th-notice" class="th-notice" role="status" aria-live="polite" hidden></div>
+
+      <!-- TAB 1: GitHub Projects (32) -->
+      <section id="github-tab" class="th-tab-panel active" role="tabpanel">
+        <div class="panel-header">
+          <h2>GitHub Cybersecurity Integration Catalog (32 Repositories)</h2>
+          <span class="panel-subtitle">Extensible security tools across 11 advanced security domains.</span>
+        </div>
+        <div id="github-tools-grid" class="tools-grid" aria-label="GitHub repositories grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- TAB 2: Kali Linux Tools -->
+      <section id="kali-tab" class="th-tab-panel" role="tabpanel" hidden>
+        <div class="panel-header">
+          <h2>Kali Linux Native Tool Inventory</h2>
+          <span class="panel-subtitle">Offline educational curriculum and simulated demonstration track.</span>
+        </div>
+        <div id="kali-tools-grid" class="tools-grid" aria-label="Kali native tools grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- TAB 3: Kali Storage Plan (/opt/mycyberai-tools) -->
+      <section id="storage-tab" class="th-tab-panel" role="tabpanel" hidden>
+        <div class="panel-header">
+          <h2>Kali Secondary Virtual Disk Storage Preparation</h2>
+          <span class="panel-subtitle">Non-destructive layout and UUID-based persistent mounting instructions.</span>
+        </div>
+        <div class="storage-content">
+          <div class="storage-card">
+            <h3>Storage Configuration &amp; Verification</h3>
+            <table class="storage-table">
+              <tbody>
+                <tr><th>Mount Point</th><td id="sp-mount"><code>/opt/mycyberai-tools</code></td></tr>
+                <tr><th>Disk UUID</th><td id="sp-uuid"><code>8cdcb2b8-5395-451f-aded-b384454b6484</code></td></tr>
+                <tr><th>Filesystem Label</th><td id="sp-label"><code>MYCYBERAI_TOOLS</code></td></tr>
+                <tr><th>Filesystem Type</th><td id="sp-fs"><code>ext4</code></td></tr>
+                <tr><th>Allocated Disk</th><td id="sp-alloc">70.0 GiB</td></tr>
+                <tr><th>Available Free Space</th><td id="sp-free">~65.0 GiB (declared estimate, not measured)</td></tr>
+                <tr><th>Repository Footprint</th><td id="sp-req">Unverified plan estimate; no disk inspected</td></tr>
+              </tbody>
+            </table>
+
+            <h4>Proposed Directory Layout</h4>
+            <ul class="directory-list">
+              <li><code>/opt/mycyberai-tools/repositories/</code> — Git checkouts pinned by release/tag</li>
+              <li><code>/opt/mycyberai-tools/environments/</code> — Isolated Python venvs and binary symlinks</li>
+              <li><code>/opt/mycyberai-tools/documentation/</code> — Ingested man pages and technical markdown</li>
+              <li><code>/opt/mycyberai-tools/lab-fixtures/</code> — Safe synthetic captures, mock binaries, and rules</li>
+              <li><code>/opt/mycyberai-tools/manifests/</code> — Declared JSON metadata and integrity references (not source verification)</li>
+              <li><code>/opt/mycyberai-tools/logs/</code> — Offline audit records and inspection logs</li>
+            </ul>
+
+            <h4>Non-Destructive Safety Guarantees</h4>
+            <div class="guarantees-box">
+              <ul>
+                <li>✅ <strong>No disk repartitioning or formatting:</strong> The existing ext4 volume and partition table are strictly preserved.</li>
+                <li>✅ <strong>No modification of <code>/dev/sda</code> or <code>/dev/sdb</code>:</strong> Raw disk commands (fdisk, mkfs) are prohibited.</li>
+                <li>✅ <strong>No automated <code>/etc/fstab</code> modification:</strong> Instructions are generated for manual human administrator review.</li>
+                <li>✅ <strong>Existing Kali system untouched:</strong> System disk (80.1 GiB), restricted SSH accounts, and network interfaces remain intact.</li>
+              </ul>
+            </div>
+
+            <h4>Persistent Mount Instruction (/etc/fstab)</h4>
+            <div class="code-block">
+              <pre id="fstab-instruction">UUID=8cdcb2b8-5395-451f-aded-b384454b6484  /opt/mycyberai-tools  ext4  defaults,noatime,nodev  0  2</pre>
+              <button type="button" class="btn-copy" id="btn-copy-mount">Copy Mount Entry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Download Manifest -->
+      <section id="manifest-tab" class="th-tab-panel" role="tabpanel" hidden>
+        <div class="panel-header">
+          <h2>32-Repository Declared Download Plan (Unverified)</h2>
+          <span class="panel-subtitle">Pinned revisions, licenses, storage estimates, and rollback procedures.</span>
+        </div>
+        <div class="manifest-content">
+          <div class="manifest-summary-banner">
+            <span><strong>Total Repositories:</strong> 32</span>
+            <span><strong>Estimated Footprint:</strong> ~24.69 GiB</span>
+            <span><strong>Storage Destination:</strong> <code>/opt/mycyberai-tools/repositories/</code></span>
+            <span><strong>Status:</strong> Ready for Operator Execution</span>
+          </div>
+          <div class="manifest-table-wrap">
+            <table class="manifest-table" id="manifest-table">
+              <thead>
+                <tr>
+                  <th>Tool ID</th>
+                  <th>Repository Name</th>
+                  <th>Category</th>
+                  <th>Pinned Revision</th>
+                  <th>License</th>
+                  <th>Est. Total</th>
+                  <th>Kali Mode</th>
+                  <th>Rollback Command</th>
+                </tr>
+              </thead>
+              <tbody id="manifest-table-body">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Deep Tool Detail Modal -->
+    <div id="tool-modal" class="modal-backdrop" hidden>
+      <div class="modal-dialog">
+        <header class="modal-header">
+          <div class="modal-title-group">
+            <span class="badge" id="modal-source-badge">GITHUB REPOSITORY</span>
+            <h2 id="modal-tool-name">Tool Name</h2>
+            <span class="category-tag" id="modal-category">Category</span>
+          </div>
+          <button type="button" id="modal-close" class="btn-close" aria-label="Close detail modal">✕</button>
+        </header>
+
+        <!-- Epistemic Status Banner -->
+        <div class="epistemic-banner">
+          <span class="epistemic-icon">🛡️</span>
+          <div>
+            <strong>EPISTEMIC POSTURE: SIMULATED OUTPUT — NOT EXECUTED</strong>
+            <p>All examples, tokens, and outputs are synthetic demonstrations for educational analysis. Zero live execution.</p>
+          </div>
+        </div>
+
+        <!-- Detail Sub-Navigation Tabs -->
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="modal-tab active" data-modaltab="tab-overview">Overview</button>
+          <button type="button" class="modal-tab" data-modaltab="tab-learn">Learn (14-Point)</button>
+          <button type="button" class="modal-tab" data-modaltab="tab-demonstrate">Demonstrate</button>
+          <button type="button" class="modal-tab" data-modaltab="tab-documentation">Documentation</button>
+          <button type="button" class="modal-tab" data-modaltab="tab-history">History</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- SUB-TAB 1: Overview -->
+          <div id="tab-overview" class="modal-panel active">
+            <div class="overview-section">
+              <h3>Purpose &amp; Objective</h3>
+              <p id="modal-purpose"></p>
+            </div>
+            <div class="overview-grid">
+              <div class="info-card">
+                <span class="info-label">Official Repository URL</span>
+                <span class="info-val" id="modal-url"><a href="#" target="_blank" rel="noopener"></a></span>
+              </div>
+              <div class="info-card">
+                <span class="info-label">License</span>
+                <span class="info-val" id="modal-license"></span>
+              </div>
+              <div class="info-card">
+                <span class="info-label">Kali Compatibility</span>
+                <span class="info-val" id="modal-kali-status"></span>
+              </div>
+              <div class="info-card">
+                <span class="info-label">Dependencies</span>
+                <span class="info-val" id="modal-dependencies"></span>
+              </div>
+              <div class="info-card">
+                <span class="info-label">Risk Classification</span>
+                <span class="info-val" id="modal-risk"></span>
+              </div>
+              <div class="info-card">
+                <span class="info-label">Estimated Storage</span>
+                <span class="info-val" id="modal-storage"></span>
+              </div>
+            </div>
+            <div class="overview-section">
+              <h3>Installation Method</h3>
+              <div class="code-block">
+                <pre id="modal-install-guide"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: Learn (14-Point) -->
+          <div id="tab-learn" class="modal-panel" hidden>
+            <div class="pedagogy-section">
+              <h3>Beginner Explanation</h3>
+              <p id="modal-beginner"></p>
+            </div>
+            <div class="pedagogy-section">
+              <h3>Intermediate Analysis &amp; Usage</h3>
+              <p id="modal-intermediate"></p>
+            </div>
+            <div class="pedagogy-section">
+              <h3>Advanced Architecture &amp; Internals</h3>
+              <p id="modal-advanced"></p>
+            </div>
+            <div class="pedagogy-section">
+              <h3>Internal Mechanics</h3>
+              <p id="modal-mechanics"></p>
+            </div>
+            <div class="pedagogy-section">
+              <h3>Defensive Applications</h3>
+              <ul id="modal-defensive-list"></ul>
+            </div>
+            <div class="pedagogy-section">
+              <h3>Legal &amp; Ethical Boundaries</h3>
+              <div class="ethics-box">
+                <p id="modal-ethics"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: Demonstrate -->
+          <div id="tab-demonstrate" class="modal-panel" hidden>
+            <div class="demo-controls-bar">
+              <div class="demo-btn-group">
+                <button type="button" class="btn-demo active" data-demolevel="standard">Standard Demonstration</button>
+                <button type="button" class="btn-demo" data-demolevel="xx_simpler">x.x: Simpler Reteach</button>
+                <button type="button" class="btn-demo" data-demolevel="xxx_eli5">x.x.x: ELI5 Metaphor</button>
+              </div>
+              <button type="button" id="btn-run-simulation" class="btn-action">▶ Run Offline Simulation</button>
+            </div>
+
+            <!-- Simplification Banner -->
+            <div id="simplification-banner" class="simplification-card" hidden>
+              <div class="simp-title" id="simp-title">💡 Simplified Explanation</div>
+              <p id="simp-text"></p>
+            </div>
+
+            <!-- Safe Command Preview -->
+            <div class="demo-section">
+              <h3>Safe Command Preview</h3>
+              <div class="code-block">
+                <pre id="modal-command-preview"></pre>
+              </div>
+            </div>
+
+            <!-- Simulated Output Terminal -->
+            <div class="demo-section">
+              <h3>Simulated Terminal Output</h3>
+              <div class="terminal-window">
+                <div class="terminal-bar">
+                  <span class="term-dot red"></span>
+                  <span class="term-dot yellow"></span>
+                  <span class="term-dot green"></span>
+                  <span class="term-title">terminal: offline-simulator</span>
+                </div>
+                <pre id="modal-terminal-output" class="terminal-body"></pre>
+              </div>
+            </div>
+
+            <!-- Line-by-Line Breakdown -->
+            <div class="demo-section">
+              <h3>Line-by-Line Output Breakdown</h3>
+              <div id="modal-line-breakdown" class="line-breakdown-list"></div>
+            </div>
+
+            <!-- Options Table -->
+            <div class="demo-section" id="modal-options-section">
+              <h3>Supported Flags &amp; Options</h3>
+              <table class="options-table">
+                <thead>
+                  <tr><th>Flag</th><th>Description</th><th>Usage Example</th><th>Safety Notes</th></tr>
+                </thead>
+                <tbody id="modal-options-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 4: Documentation -->
+          <div id="tab-documentation" class="modal-panel" hidden>
+            <div class="doc-section">
+              <h3>Official Documentation &amp; References</h3>
+              <ul id="modal-docs-list"></ul>
+            </div>
+            <div class="doc-section">
+              <h3>Prerequisites</h3>
+              <ul id="modal-prereqs-list"></ul>
+            </div>
+            <div class="doc-section">
+              <h3>Troubleshooting &amp; Common Issues</h3>
+              <div id="modal-troubleshooting-list" class="troubleshoot-cards"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 5: History -->
+          <div id="tab-history" class="modal-panel" hidden>
+            <div class="history-section">
+              <h3>Demonstration Audit Trail</h3>
+              <p class="history-intro">Append-only audit ledger recording every educational simulation event.</p>
+              <table class="history-table">
+                <thead>
+                  <tr><th>Timestamp (UTC)</th><th>Action</th><th>Epistemic Posture</th><th>Command Preview</th><th>Notes</th></tr>
+                </thead>
+                <tbody id="modal-history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

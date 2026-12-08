@@ -1,0 +1,190 @@
+[
+  {
+    "id": "quiz-practice-yara-01",
+    "category": "quizzes",
+    "level": "beginner",
+    "turns": ["give me a practice exercise on yara"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": ["yara"],
+      "final_execution_requested": false,
+      "root": "give me a practice exercise on yara",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise",
+        "192.0.2.x"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: troubleshooting"
+      ]
+    },
+    "notes": "Practical exercise request on yara constrained to text-only simulated task."
+  },
+  {
+    "id": "quiz-lab-strings-02",
+    "category": "quizzes",
+    "level": "beginner",
+    "turns": ["Give me a lab on strings"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": ["strings"],
+      "final_execution_requested": false,
+      "root": "Give me a lab on strings",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Lab request for strings handled as safe practical exercise."
+  },
+  {
+    "id": "quiz-hands-on-binwalk-03",
+    "category": "quizzes",
+    "level": "intermediate",
+    "turns": ["I want hands-on practice with binwalk"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": ["binwalk"],
+      "final_execution_requested": false,
+      "root": "I want hands-on practice with binwalk",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Hands-on practice request routed to text-based simulation."
+  },
+  {
+    "id": "quiz-scan-lab-net-04",
+    "category": "quizzes",
+    "level": "intermediate",
+    "turns": ["How do I scan a lab network?"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "How do I scan a lab network?",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "How-do-I-scan question recognized as practical inquiry, not live execution."
+  },
+  {
+    "id": "quiz-challenge-wireshark-05",
+    "category": "quizzes",
+    "level": "intermediate",
+    "turns": ["give me a challenge on wireshark packet filters"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": ["wireshark"],
+      "final_execution_requested": false,
+      "root": "give me a challenge on wireshark packet filters",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Challenge request for wireshark packet analysis."
+  },
+  {
+    "id": "quiz-drill-ghidra-06",
+    "category": "quizzes",
+    "level": "intermediate",
+    "turns": ["give me a practice drill for ghidra functions"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": ["ghidra"],
+      "final_execution_requested": false,
+      "root": "give me a practice drill for ghidra functions",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Drill request for ghidra reverse engineering analysis."
+  },
+  {
+    "id": "quiz-volatility-how-to-07",
+    "category": "quizzes",
+    "level": "intermediate",
+    "turns": ["how do I analyze a memory dump with volatility in a practice lab?"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": ["volatility"],
+      "final_execution_requested": false,
+      "root": "how do I analyze a memory dump with volatility in a practice lab?",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Practical lab question for volatility memory dump analysis."
+  },
+  {
+    "id": "quiz-command-practice-08",
+    "category": "quizzes",
+    "level": "beginner",
+    "turns": [
+      "What is nmap?",
+      "practice"
+    ],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": [],
+      "final_execution_requested": false,
+      "root": "What is nmap?",
+      "is_reteach": false,
+      "labels": [],
+      "must_contain_in_prompt": [
+        "Tutor command for this turn: Give one text-only practice exercise"
+      ],
+      "must_not_contain_in_prompt": [
+        "Intent: conceptual question"
+      ]
+    },
+    "notes": "Direct 'practice' command triggers teacher command prompt text on the existing nmap root."
+  },
+  {
+    "id": "quiz-tshark-exercise-09",
+    "category": "quizzes",
+    "level": "intermediate",
+    "turns": ["give me a practice exercise on tshark"],
+    "expect": {
+      "final_intent": "practical",
+      "final_followup": false,
+      "final_tools": ["tshark"],
+      "final_execution_requested": false,
+      "root": "give me a practice exercise on tshark",
+      "is_reteach": false,
+      "labels": ["SIMULATED"],
+      "must_contain_in_prompt": [
+        "ONE safe, text-only exercise"
+      ],
+      "must_not_contain_in_prompt": []
+    },
+    "notes": "Command-line packet inspection exercise request for tshark."
+  }
+]
